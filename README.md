@@ -149,7 +149,7 @@ There are three options group under the `Automatic POI assignment when:` section
 
   This option has an additional sub-option `Only if no claim procedure is initiated`, which will only assign `POI`s to abandoned ships that are not currently being claimed by player. This means that if the player set a claim procedure on an abandoned ship as default action or selected this action by event menu, the `POI` will not be assigned to such ship.
 
-- `Found a lockbox` - when enabled, a `POI` will be automatically assigned to any found lockbox. And similarly to previous, all already known lockboxes will be assigned with `POI`s on enabling this option.
+- `Found a lockbox` - when enabled, a `POI` will be automatically assigned to any found lockbox. And similarly to previous, all already known lockboxes will be assigned with `POI`s on enabling this option. A newly found lockbox gets none when the ship collects it or waits for your orders there.
 
 - `Found a data vault` - when enabled, a `POI` will be automatically assigned to any found data vault. And similarly to previous, all already known data vaults (after installing the version 8.00.04) will be assigned with `POI`s on enabling this option.
 
