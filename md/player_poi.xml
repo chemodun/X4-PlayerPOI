@@ -296,7 +296,7 @@
                 <set_value name="$name" exact="{1972092414, 112}.[$prefix, $object.knownname, $object.idcode, $sector.knownname]" />
                 <set_object_name object="$poi" name="$name" />
                 <do_for_each name="$known" in="player.entity.$playerPoiAssigned.keys.list">
-                  <do_if value="not @player.entity.$playerPoiAssigned.{$known}.exists">
+                  <do_if value="not @$known.exists or not @player.entity.$playerPoiAssigned.{$known}.exists">
                     <remove_value name="player.entity.$playerPoiAssigned.{$known}" />
                   </do_if>
                 </do_for_each>
