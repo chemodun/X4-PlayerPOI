@@ -23,7 +23,7 @@
               <reset_cue cue="this" />
             </do_if>
             <do_for_each name="$known" in="player.entity.$playerPoiAssigned.keys.list">
-              <do_if value="not @$known.exists or not @player.entity.$playerPoiAssigned.{$known}.exists">
+              <do_if value="not @$known.exists or (player.entity.$playerPoiAssigned.{$known} != true and not @player.entity.$playerPoiAssigned.{$known}.exists)">
                 <remove_value name="player.entity.$playerPoiAssigned.{$known}" />
               </do_if>
             </do_for_each>

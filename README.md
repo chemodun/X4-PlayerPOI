@@ -216,6 +216,8 @@ In addition, for the resolving issues, you can enable debug logging in the optio
   - The name of the POI is translated, and the translations use the game's own words for data vault, lockbox and claim
 - **Fixed**
   - Abandoned ships found by ships of other factions no longer create a POI
+  - With `Only if no claim procedure is initiated` set, a ship gets its POI when the claim fails
+  - No POI any more for a ship that is being claimed when another ship finds it, with the same option set
   - Enabling `Found an abandoned ship` no longer marks a ship that its finder is just claiming when `Only if no claim procedure is initiated` is set
 
 ### [8.00.04] - 2026-07-22

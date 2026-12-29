@@ -128,7 +128,7 @@
           </actions>
         </cue>
 
-        <cue name="On_Found_Abandoned_Ship" instantiate="true" version="1">
+        <cue name="On_Found_Abandoned_Ship" instantiate="true" version="2">
           <conditions>
             <event_object_signalled object="player.entity" param="'PlayerPoi.FoundAbandonedShip'" />
           </conditions>
@@ -136,8 +136,8 @@
             <include_actions ref="md.Player_POI_Interface.Get_Variables" />
             <debug_text text="'PlayerPoi: On_Found_Abandoned_Ship invoked. Ship: %s, signal: %s, assignAbandoned: %s'.[@event.param2.debugname, @event.param3, @player.entity.$playerPoi.$assignAbandoned]" chance="$debugChance" filter="scripts" />
             <do_if value="@player.entity.$playerPoi.$assignAbandoned == true and event.param2? and @event.param2 != null">
-              <do_if value="@event.param3 != 'claim' or @player.entity.$playerPoi.$assignAbandonedNoClaim == false">
-                <debug_text text="'PlayerPoi: Found abandoned ship %s with signal %s, and assignAbandonedNoClaim is false, or signal is not claim. Processing for POI assignment.'.[@event.param2.debugname, @event.param3]" chance="$debugChance" filter="scripts" />
+              <do_if value="@player.entity.$playerPoi.$assignAbandonedNoClaim == false or not @player.entity.$playerPoiClaims.{event.param2}.exists">
+                <debug_text text="'PlayerPoi: Found abandoned ship %s with signal %s, and assignAbandonedNoClaim is false, or no claim is under way. Processing for POI assignment.'.[@event.param2.debugname, @event.param3]" chance="$debugChance" filter="scripts" />
                 <run_actions ref="Is_POI_Assigned_On_Object" result="$isAssigned">
                   <param name="object" value="@event.param2" />
                 </run_actions>
@@ -150,10 +150,47 @@
                 </do_if>
               </do_if>
               <do_else>
-                <debug_text text="'PlayerPoi: Found abandoned ship %s with signal %s, but assignAbandonedNoClaim is true and signal is claim. Not creating POI.'.[@event.param2.debugname, @event.param3]" chance="$debugChance" filter="scripts" />
+                <debug_text text="'PlayerPoi: Found abandoned ship %s with signal %s, but assignAbandonedNoClaim is true and a claim is under way. Not creating POI.'.[@event.param2.debugname, @event.param3]" chance="$debugChance" filter="scripts" />
+                <do_if value="@event.param3 == 'claim'">
+                  <signal_cue_instantly cue="On_Claim_Started" param="[event.param2, player.entity.$playerPoiClaims.{event.param2}]" />
+                </do_if>
               </do_else>
             </do_if>
           </actions>
+        </cue>
+
+        <cue name="On_Claim_Started" instantiate="true" namespace="this" version="1">
+          <conditions>
+            <event_cue_signalled />
+          </conditions>
+          <actions>
+            <set_value name="$ship" exact="event.param.{1}" />
+            <set_value name="$pod" exact="event.param.{2}" />
+          </actions>
+          <cues>
+            <!-- the pod is removed after a successful claim too, the owner tells the difference -->
+            <cue name="On_Claim_Ended" version="1">
+              <conditions>
+                <event_object_destroyed object="$pod" />
+              </conditions>
+              <actions>
+                <include_actions ref="md.Player_POI_Interface.Get_Variables" />
+                <set_value name="$otherPod" exact="@player.entity.$playerPoiClaims.{$ship}" />
+                <debug_text text="'PlayerPoi: On_Claim_Ended invoked. Ship: %s, owner: %s'.[@$ship.debugname, @$ship.trueowner]" chance="$debugChance" filter="scripts" />
+                <do_if value="@player.entity.$playerPoi.$assignAbandoned == true and @$ship.isoperational and $ship.trueowner == faction.ownerless and ($otherPod == $pod or not @$otherPod.exists)">
+                  <run_actions ref="Is_POI_Assigned_On_Object" result="$isAssigned">
+                    <param name="object" value="$ship" />
+                  </run_actions>
+                  <do_if value="$isAssigned" negate="true">
+                    <run_actions ref="Assign_POI_On_Object">
+                      <param name="object" value="$ship" />
+                      <param name="prefix" value="{1972092414, 201}" />
+                    </run_actions>
+                  </do_if>
+                </do_if>
+              </actions>
+            </cue>
+          </cues>
         </cue>
 
         <cue name="On_Assign_DataVaults_Changed" instantiate="true" version="1">
@@ -253,7 +290,7 @@
               </find_object>
               <!-- one that belongs to another object does not count -->
               <do_for_each name="$poiNearby" in="$poisNearby">
-                <do_if value="not @player.entity.$playerPoiAssigned.{$poiNearby}.exists">
+                <do_if value="not player.entity.$playerPoiAssigned.{$poiNearby}?">
                   <set_value name="$result" exact="true" />
                   <debug_text text="'PlayerPoi: Is_POI_Assigned_On_Object. Found nearby POI %s of object %s within %s'.[$poiNearby.debugname, @$object.debugname, $threshold]" chance="$debugChance" filter="scripts" />
                   <break />
@@ -299,7 +336,7 @@
                 <set_value name="$name" exact="{1972092414, 112}.[$prefix, $object.knownname, $object.idcode, $sector.knownname]" />
                 <set_object_name object="$poi" name="$name" />
                 <set_value name="player.entity.$playerPoiAssigned.{$object}" exact="$poi" />
-                <set_value name="player.entity.$playerPoiAssigned.{$poi}" exact="$object" />
+                <set_value name="player.entity.$playerPoiAssigned.{$poi}" exact="true" />
                 <debug_text text="'PlayerPoi: created POI %s with name %s on side: %s, distance: %s'.[@$poi, $name, $side, @$distance]" chance="$debugChance" filter="scripts" />
                 <remove_value name="$name" />
               </do_if>
