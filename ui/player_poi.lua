@@ -36,19 +36,20 @@ local playerPoi = {
 }
 
 local config = {}
+local function logError(message)
+  UIError("PlayerPoi: " .. message)
+end
+
 local function debug(message)
   if debugLevel ~= "none" then
-    local text = "PlayerPoi: " .. message
-    if type(DebugError) == "function" then
-      DebugError(text)
-    end
+    UIDebug("PlayerPoi: " .. message)
   end
 end
 
 local function trace(message)
   ---@diagnostic disable-next-line: unnecessary-if
   if debugLevel == "trace" then
-    debug(message)
+    UITrace("PlayerPoi: " .. message)
   end
 end
 
@@ -249,12 +250,12 @@ local function Init()
   debug("Initializing PlayerPOI UI extension with PlayerID: " .. tostring(playerPoi.playerId))
   local menuMap = Helper.getMenu("MapMenu")
   if menuMap == nil or type(menuMap.registerCallback) ~= "function" then
-    debug("Failed to get MapMenu or registerCallback is not a function")
+    logError("Failed to get MapMenu or registerCallback is not a function")
     return
   end
   local menuInteract = Helper.getMenu("InteractMenu")
   if menuInteract == nil or type(menuInteract.registerCallback) ~= "function" then
-    debug("Failed to get InteractMenu or registerCallback is not a function")
+    logError("Failed to get InteractMenu or registerCallback is not a function")
     return
   end
   trace(string.format("menuMap is %s, menuInteract is %s", tostring(menuMap), tostring(menuInteract)))

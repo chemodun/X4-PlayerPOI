@@ -4,6 +4,7 @@
     <dependency name="sn_mod_support_apis" />
     <dependency name="ego_detailmonitor" />
     <dependency name="ego_interactmenu" />
+    <dependency name="lua_log_api" />
     <file name="ui/player_poi.lua" />
   </environment>
 </addon>

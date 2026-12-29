@@ -28,6 +28,9 @@ Marks abandoned ships, lockboxes, stations, and any point in space, either autom
 - **Print Extension List**: Version 1.00 or higher by [Chem O`Dun](https://next.nexusmods.com/profile/ChemODun/mods?gameId=2659).
   - Available on Steam: [Print Extension List](https://steamcommunity.com/sharedfiles/filedetails/?id=3770927339)
   - Available on Nexus Mods: [Print Extension List](https://www.nexusmods.com/x4foundations/mods/2191)
+- **Lua Log API**: Version 1.00 or higher by [Chem O`Dun](https://next.nexusmods.com/profile/ChemODun/mods?gameId=2659).
+  - Available on Steam: [Lua Log API](https://steamcommunity.com/sharedfiles/filedetails/?id=3823580916)
+  - Available on Nexus Mods: [Lua Log API](https://www.nexusmods.com/x4foundations/mods/2473)
 
 ## Compatibility
 
@@ -202,14 +205,14 @@ In addition, for the resolving issues, you can enable debug logging in the optio
 
 ## Changelog
 
-### [Unreleased]
+### [8.00.10] - 2026-12-??
 
 - **Added**
   - Option for the position of a POI assigned to an object: above it or beside it, with a selectable distance
   - Option for the height of a POI created on the map
 - **Changed**
   - A POI assigned to an object is placed to the east of it, no longer above it, so the object itself can be clicked on the map
-  - `Options Helper` and `Print Extension List` are required
+  - `Options Helper`, `Print Extension List` and `Lua Log API` are required
   - The name of the POI is translated, and the translations use the game's own words for data vault, lockbox and claim
 - **Fixed**
   - Abandoned ships found by ships of other factions no longer create a POI
