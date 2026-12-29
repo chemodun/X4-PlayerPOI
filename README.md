@@ -157,7 +157,7 @@ There are three options group under the `Automatic POI assignment when:` section
 
 These options apply to the `POI`s created from now on, the existing ones stay where they are.
 
-- `POI assigned to an object` - `Above the object` (default) or to the `North`, `East`, `South` or `West` of it. Above the object, the `POI` lies on the icon of the object on the map, so a click there selects the `POI`. Beside the object, both can be clicked.
+- `POI assigned to an object` - to the `North`, `East` (default), `South` or `West` of it, or `Above the object` as in the versions before. Above the object, the `POI` lies on the icon of the object on the map, so a click there selects the `POI`. Beside the object, both can be clicked.
 
   ![POI beside a station on the map](docs/images/poi_beside_object_on_map.png)
 
@@ -204,6 +204,7 @@ In addition, for the resolving issues, you can enable debug logging in the optio
   - Option for the position of a POI assigned to an object: above it or beside it, with a selectable distance
   - Option for the height of a POI created on the map
 - **Changed**
+  - A POI assigned to an object is placed to the east of it, no longer above it, so the object itself can be clicked on the map
   - `Options Helper` and `Print Extension List` are required
 
 ### [8.00.04] - 2026-07-22

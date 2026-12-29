@@ -40,7 +40,7 @@
                 $assignDataVaults = false,
                 $assignHiddenAll = false,
                 $assignErlkingAll = false,
-                $placeSide = 'above',
+                $placeSide = 'east',
                 $placeDistance = 2,
                 $placeHeight = 0,
                 $debugLevel = 'none',
@@ -66,7 +66,7 @@
               <set_value name="player.entity.$playerPoi.$assignErlkingAll" exact="false" />
             </do_if>
             <do_if value="player.entity.$playerPoi.$placeSide? == false">
-              <set_value name="player.entity.$playerPoi.$placeSide" exact="'above'" />
+              <set_value name="player.entity.$playerPoi.$placeSide" exact="'east'" />
             </do_if>
             <do_if value="player.entity.$playerPoi.$placeDistance? == false">
               <set_value name="player.entity.$playerPoi.$placeDistance" exact="2" />
