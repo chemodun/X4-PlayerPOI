@@ -208,6 +208,7 @@ In addition, for the resolving issues, you can enable debug logging in the optio
   - `Options Helper` and `Print Extension List` are required
 - **Fixed**
   - Abandoned ships found by ships of other factions no longer create a POI
+  - Enabling `Found an abandoned ship` no longer marks a ship that is just being claimed when `Only if no claim procedure is initiated` is set
 
 ### [8.00.04] - 2026-07-22
 

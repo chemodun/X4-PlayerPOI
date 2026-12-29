@@ -19,7 +19,7 @@
                 <debug_text text="'PlayerPoi: processing abandoned ship %s, exists: %s, is operational: %s, owner: %s, in sector %s'.
                   [@$abandonedShip.debugname, @$abandonedShip.exists, @$abandonedShip.isoperational, @$abandonedShip.owner, @$abandonedShip.sector.knownname]"
                   chance="$debugChance" filter="scripts" />
-                <do_if value="$abandonedShip? and @$abandonedShip != null and $abandonedShip != null and $abandonedShip.exists and $abandonedShip.isoperational and @$abandonedShip.owner == faction.ownerless">
+                <do_if value="$abandonedShip? and @$abandonedShip != null and $abandonedShip != null and $abandonedShip.exists and $abandonedShip.isoperational and @$abandonedShip.owner == faction.ownerless and (@player.entity.$playerPoi.$assignAbandonedNoClaim != true or not @player.entity.$playerPoiClaims.{$abandonedShip}.exists)">
                   <run_actions ref="Is_POI_Assigned_On_Object" result="$isAssigned">
                     <param name="object" value="$abandonedShip" />
                   </run_actions>

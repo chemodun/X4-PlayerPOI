@@ -2,6 +2,13 @@
 <diff>
   <add sel="/aiscript/attention[@min='unknown']/actions">
     <do_if value="this.isplayerowned">
+      <!-- the claim is under way as long as its pod exists -->
+      <do_if value="@$pod.exists">
+        <do_if value="not player.entity.$playerPoiClaims?">
+          <set_value name="player.entity.$playerPoiClaims" exact="table[]" />
+        </do_if>
+        <set_value name="player.entity.$playerPoiClaims.{$abandonedship}" exact="$pod" />
+      </do_if>
       <signal_objects object="player.entity" param="'PlayerPoi.FoundAbandonedShip'" param2="$abandonedship" param3="$response" />
     </do_if>
   </add>

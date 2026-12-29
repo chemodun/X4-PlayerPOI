@@ -27,6 +27,13 @@
                 <remove_value name="player.entity.$playerPoiAssigned.{$known}" />
               </do_if>
             </do_for_each>
+            <do_if value="player.entity.$playerPoiClaims?">
+              <do_for_each name="$known" in="player.entity.$playerPoiClaims.keys.list">
+                <do_if value="not @player.entity.$playerPoiClaims.{$known}.exists">
+                  <remove_value name="player.entity.$playerPoiClaims.{$known}" />
+                </do_if>
+              </do_for_each>
+            </do_if>
           </actions>
         </cue>
 
