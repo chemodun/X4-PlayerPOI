@@ -7,7 +7,7 @@
       </actions>
       <cues>
 
-        <cue name="On_Assign_Abandoned_Changed" instantiate="true" version="1">
+        <cue name="On_Assign_Abandoned_Changed" instantiate="true" version="2">
           <conditions>
             <event_cue_signalled />
           </conditions>

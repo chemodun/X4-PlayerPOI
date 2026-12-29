@@ -8,7 +8,7 @@
         <set_value name="$debugChance" exact="0" />
       </actions>
       <cues>
-        <cue name="On_Reload" instantiate="true" version="1">
+        <cue name="On_Reload" instantiate="true" version="2">
           <conditions>
             <check_any>
               <event_cue_signalled cue="md.Interact_Menu_API.Reloaded" />
@@ -37,7 +37,7 @@
           </actions>
         </cue>
 
-        <library name="Get_Variables" version="2">
+        <library name="Get_Variables" version="3">
           <actions>
             <do_if value="@player.entity.$playerPoi == null">
               <set_value name="player.entity.$playerPoi" exact="table[
@@ -101,7 +101,7 @@
           </actions>
         </cue>
 
-        <cue name="Add_Menu_Actions" instantiate="true" version="2">
+        <cue name="Add_Menu_Actions" instantiate="true" version="3">
           <conditions>
             <event_cue_signalled cue="md.Interact_Menu_API.Get_Actions" />
             <check_value value="@player.holomap.isopen or @event.param.$showPlayerInteractions" />
@@ -197,7 +197,7 @@
           </actions>
         </cue>
 
-        <cue name="On_Create_POI_At_Point" instantiate="true" version="1">
+        <cue name="On_Create_POI_At_Point" instantiate="true" version="2">
           <conditions>
             <event_cue_signalled />
           </conditions>
