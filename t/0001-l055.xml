@@ -3,8 +3,8 @@
 <diff>
   <add sel="/language">
     <page id="1972092414" voice="no" title="Player POI" descr="Player POI">
-      <t id="1">Player POI</t>
-      <t id="2">Player POI</t>
+      <t id="1">POI do Jogador</t>
+      <t id="2">POI do Jogador</t>
       <t id="100">POI</t>
       <t id="101">%s [X:%s {1001,108}, Y:%s {1001,108}, Z:%s {1001,108}]</t>
       <t id="102">%s \(%s\), %s</t>
@@ -21,20 +21,32 @@
       <t id="90101">Atribuir POI</t>
       <t id="90102">Em todas, não apenas nas conhecidas</t>
       <t id="90200">{20101,121101} {1001,98}:</t>
+      <t id="90300">Posição de um novo POI:</t>
+      <t id="90310">POI atribuído a um objeto</t>
+      <t id="90311">Acima do objeto</t>
+      <t id="90312">A norte do objeto</t>
+      <t id="90313">A leste do objeto</t>
+      <t id="90314">A sul do objeto</t>
+      <t id="90315">A oeste do objeto</t>
+      <t id="90320">Distância lateral ao objeto</t>
+      <t id="90330">Altura de um POI criado no mapa</t>
       <t id="90900">Outro</t>
       <t id="90910">Otimizar a localização da janela de renomeação</t>
       <t id="90990">Nível de depuração:</t>
       <t id="90991">Sem depuração</t>
       <t id="90992">Depuração</t>
       <t id="90993">Rastreamento</t>
-      <t id="91010">Quando ativado, atribuirá POIs a cada nave abandonada recém-descoberta, bem como a todas as anteriormente conhecidas</t>
-      <t id="91011">As naves que serão reivindicadas devem ter um POI atribuído?</t>
-      <t id="91020">Quando ativado, atribuirá POIs a cada caixa recém-descoberta, bem como a todas as anteriormente conhecidas</t>
+      <t id="91010">Quando ativado, atribui um POI a cada nave abandonada que um dos seus pilotos informar e às informadas anteriormente. Naves que você mesmo encontrar não recebem nenhum</t>
+      <t id="91011">Quando ativado, uma nave não recebe POI enquanto a nave que a encontrou envia um fuzileiro para reivindicá-la</t>
+      <t id="91020">Quando ativado, atribui um POI a cada cofre que suas naves encontrarem e a todos os encontrados antes. Um novo não recebe nenhum quando a nave o coleta ou aguarda suas ordens</t>
       <t id="91030">Quando ativado, atribuirá POIs a cada cofre de dados recém-descoberto, bem como a todos os anteriormente conhecidos</t>
       <t id="91101">Atribuirá POIs a alguns objetos. Quem sabe quais?</t>
       <t id="91102">Caixa de seleção realmente estranha. Quem sabe o que faz?</t>
       <t id="91200">Atribuirá um POI a qualquer cofre de dados especial \(DLC Pirata / Erlking\) conhecido mas ainda não desbloqueado, se presente nesta galáxia</t>
       <t id="91201">O POI deve ser atribuído mesmo que o cofre de dados ainda não seja conhecido?</t>
+      <t id="91310">Onde um novo POI é colocado quando é atribuído a uma estação, portal, nave, cofre ou cofre de dados. Acima do objeto, o POI cobre o ícone dele no mapa; ao lado, é possível clicar em ambos</t>
+      <t id="91320">Espaço livre entre o objeto e o POI, calculado para uma esfera ao redor do objeto com raio de pelo menos 200 m. Não é usado acima do objeto</t>
+      <t id="91330">Coloca um POI criado em um ponto do mapa acima do plano do setor ou, com um valor negativo, abaixo dele</t>
       <t id="91910">A janela de renomeação aparecerá perto do POI selecionado em vez da última posição do mouse no menu de contexto</t>
     </page>
   </add>

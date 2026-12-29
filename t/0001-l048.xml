@@ -3,8 +3,8 @@
 <diff>
   <add sel="/language">
     <page id="1972092414" voice="no" title="Player POI" descr="Player POI">
-      <t id="1">Player POI</t>
-      <t id="2">Player POI</t>
+      <t id="1">POI gracza</t>
+      <t id="2">POI gracza</t>
       <t id="100">POI</t>
       <t id="101">%s [X:%s {1001,108}, Y:%s {1001,108}, Z:%s {1001,108}]</t>
       <t id="102">%s \(%s\), %s</t>
@@ -21,20 +21,32 @@
       <t id="90101">Przypisz POI</t>
       <t id="90102">Na wszystkich, nie tylko na znanych</t>
       <t id="90200">{20101,121101} {1001,98}:</t>
+      <t id="90300">Pozycja nowego POI:</t>
+      <t id="90310">POI przypisany do obiektu</t>
+      <t id="90311">Nad obiektem</t>
+      <t id="90312">Na północ od obiektu</t>
+      <t id="90313">Na wschód od obiektu</t>
+      <t id="90314">Na południe od obiektu</t>
+      <t id="90315">Na zachód od obiektu</t>
+      <t id="90320">Odległość obok obiektu</t>
+      <t id="90330">Wysokość POI utworzonego na mapie</t>
       <t id="90900">Inne</t>
       <t id="90910">Optymalizuj pozycję okna zmiany nazwy</t>
       <t id="90990">Poziom debugowania:</t>
       <t id="90991">Brak debugowania</t>
       <t id="90992">Debugowanie</t>
       <t id="90993">Śledzenie</t>
-      <t id="91010">Po włączeniu przypisze POI do każdego nowo odkrytego porzuconego statku, jak również do wszystkich wcześniej znanych</t>
-      <t id="91011">Czy statki, które będą zgłaszane do przejęcia, powinny mieć przypisany POI?</t>
-      <t id="91020">Po włączeniu przypisze POI do każdej nowo odkrytej skrzynki, jak również do wszystkich wcześniej znanych</t>
+      <t id="91010">Po włączeniu przypisuje POI do każdego porzuconego statku zgłoszonego przez jednego z twoich pilotów, także do zgłoszonych wcześniej. Statki znalezione przez ciebie osobiście nie otrzymują POI</t>
+      <t id="91011">Po włączeniu statek nie otrzymuje POI, gdy statek, który go znalazł, wysyła marine, aby go przejąć</t>
+      <t id="91020">Po włączeniu przypisuje POI do każdej skrytki znalezionej przez twoje statki, także do wszystkich znalezionych wcześniej. Nowa nie otrzymuje POI, gdy statek ją zbiera lub czeka na twoje rozkazy</t>
       <t id="91030">Po włączeniu przypisze POI do każdego nowo odkrytego skarbca danych, jak również do wszystkich wcześniej znanych</t>
-      <t id="91101">Przypiszę POI do niektórych obiektów. Kto wie do jakich?</t>
+      <t id="91101">Przypisze POI do niektórych obiektów. Kto wie do jakich?</t>
       <t id="91102">Naprawdę dziwne pole wyboru. Kto wie, co robi?</t>
       <t id="91200">Przypisze POI do każdego znanego, ale jeszcze nieodblokowanego specjalnego \(Pirat DLC / Erlking\) skarbca danych, jeśli występuje w tej galaktyce</t>
       <t id="91201">Czy POI powinien zostać przypisany, nawet jeśli skarbiec danych nie jest jeszcze znany?</t>
+      <t id="91310">Gdzie umieszczany jest nowy POI przypisany do stacji, bramy, statku, skrytki lub skarbca danych. Nad obiektem POI zasłania jego ikonę na mapie; obok obiektu można kliknąć jedno i drugie</t>
+      <t id="91320">Wolna przestrzeń między obiektem a POI, liczona dla kuli wokół obiektu o promieniu co najmniej 200 m. Nie dotyczy położenia nad obiektem</t>
+      <t id="91330">Umieszcza POI utworzony w punkcie mapy nad płaszczyzną sektora, a przy wartości ujemnej pod nią</t>
       <t id="91910">Okno zmiany nazwy pojawi się w pobliżu wybranego POI zamiast ostatniej pozycji myszy w menu kontekstowym</t>
     </page>
   </add>

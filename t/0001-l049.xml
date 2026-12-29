@@ -3,8 +3,8 @@
 <diff>
   <add sel="/language">
     <page id="1972092414" voice="no" title="Player POI" descr="Player POI">
-      <t id="1">Player POI</t>
-      <t id="2">Player POI</t>
+      <t id="1">Spieler-POI</t>
+      <t id="2">Spieler-POI</t>
       <t id="100">POI</t>
       <t id="101">%s [X:%s {1001,108}, Y:%s {1001,108}, Z:%s {1001,108}]</t>
       <t id="102">%s \(%s\), %s</t>
@@ -21,20 +21,32 @@
       <t id="90101">POI zuweisen</t>
       <t id="90102">Auf allen, nicht nur auf bekannten</t>
       <t id="90200">{20101,121101} {1001,98}:</t>
+      <t id="90300">Position eines neuen POI:</t>
+      <t id="90310">Einem Objekt zugewiesener POI</t>
+      <t id="90311">Über dem Objekt</t>
+      <t id="90312">Nördlich des Objekts</t>
+      <t id="90313">Östlich des Objekts</t>
+      <t id="90314">Südlich des Objekts</t>
+      <t id="90315">Westlich des Objekts</t>
+      <t id="90320">Seitlicher Abstand zum Objekt</t>
+      <t id="90330">Höhe eines auf der Karte erstellten POI</t>
       <t id="90900">Sonstiges</t>
       <t id="90910">Position des Umbenennungsfensters optimieren</t>
       <t id="90990">Debug-Stufe:</t>
       <t id="90991">Kein Debug</t>
       <t id="90992">Debug</t>
       <t id="90993">Trace</t>
-      <t id="91010">Wenn aktiviert, werden POIs jedem neu entdeckten verlassenen Schiff sowie allen zuvor bekannten zugewiesen</t>
-      <t id="91011">Sollen Schiffe, die beansprucht werden, einen POI zugewiesen bekommen?</t>
-      <t id="91020">Wenn aktiviert, werden POIs jeder neu entdeckten Kiste sowie allen zuvor bekannten zugewiesen</t>
+      <t id="91010">Wenn aktiviert, wird jedem verlassenen Schiff, das einer Ihrer Piloten meldet, ein POI zugewiesen, ebenso den bereits früher gemeldeten. Schiffe, die Sie selbst finden, erhalten keinen</t>
+      <t id="91011">Wenn aktiviert, erhält ein Schiff keinen POI, während das Schiff, das es gefunden hat, einen Marinesoldaten schickt, um es zu beanspruchen</t>
+      <t id="91020">Wenn aktiviert, wird jedem Sicherheitscontainer, den Ihre Schiffe finden, ein POI zugewiesen, ebenso allen früher gefundenen. Ein neuer erhält keinen, wenn das Schiff ihn einsammelt oder auf Ihre Befehle wartet</t>
       <t id="91030">Wenn aktiviert, werden POIs jedem neu entdeckten Datentresor sowie allen zuvor bekannten zugewiesen</t>
       <t id="91101">Wird POIs einigen Objekten zuweisen. Wer weiß welchen?</t>
       <t id="91102">Wirklich seltsame Checkbox. Wer weiß, was sie macht?</t>
       <t id="91200">Weist einen POI jedem bekannten, aber noch nicht entsperrten besonderen \(Piraten-DLC / Erlking\) Datentresor zu, falls einer in dieser Galaxie vorhanden ist</t>
       <t id="91201">Soll der POI auch zugewiesen werden, wenn der Datentresor noch nicht bekannt ist?</t>
+      <t id="91310">Wo ein neuer POI platziert wird, wenn er einer Station, einem Tor, einem Schiff, einem Sicherheitscontainer oder einem Datentresor zugewiesen wird. Über dem Objekt verdeckt der POI dessen Symbol auf der Karte; daneben sind beide anklickbar</t>
+      <t id="91320">Freier Raum zwischen dem Objekt und dem POI, berechnet für eine Kugel um das Objekt mit einem Radius von mindestens 200 m. Gilt nicht für die Position über dem Objekt</t>
+      <t id="91330">Platziert einen an einem Punkt der Karte erstellten POI über der Sektorebene, bei einem negativen Wert darunter</t>
       <t id="91910">Das Umbenennungsfenster erscheint in der Nähe des ausgewählten POI statt an der letzten Mausposition im Kontextmenü</t>
     </page>
   </add>

@@ -206,6 +206,7 @@ In addition, for the resolving issues, you can enable debug logging in the optio
 - **Changed**
   - A POI assigned to an object is placed to the east of it, no longer above it, so the object itself can be clicked on the map
   - `Options Helper` and `Print Extension List` are required
+  - The name of the POI is translated, and the translations use the game's own words for data vault, lockbox and claim
 - **Fixed**
   - Abandoned ships found by ships of other factions no longer create a POI
   - Enabling `Found an abandoned ship` no longer marks a ship that its finder is just claiming when `Only if no claim procedure is initiated` is set

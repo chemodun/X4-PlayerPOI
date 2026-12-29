@@ -3,8 +3,8 @@
 <diff>
   <add sel="/language">
     <page id="1972092414" voice="no" title="Player POI" descr="Player POI">
-      <t id="1">Player POI</t>
-      <t id="2">Player POI</t>
+      <t id="1">POI du joueur</t>
+      <t id="2">POI du joueur</t>
       <t id="100">POI</t>
       <t id="101">%s [X:%s {1001,108}, Y:%s {1001,108}, Z:%s {1001,108}]</t>
       <t id="102">%s \(%s\), %s</t>
@@ -21,20 +21,32 @@
       <t id="90101">Assigner un POI</t>
       <t id="90102">Sur tous, pas seulement sur les connus</t>
       <t id="90200">{20101,121101} {1001,98}:</t>
+      <t id="90300">Position d'un nouveau POI :</t>
+      <t id="90310">POI assigné à un objet</t>
+      <t id="90311">Au-dessus de l'objet</t>
+      <t id="90312">Au nord de l'objet</t>
+      <t id="90313">À l'est de l'objet</t>
+      <t id="90314">Au sud de l'objet</t>
+      <t id="90315">À l'ouest de l'objet</t>
+      <t id="90320">Distance par rapport à l'objet</t>
+      <t id="90330">Hauteur d'un POI créé sur la carte</t>
       <t id="90900">Autre</t>
       <t id="90910">Optimiser la position de la fenêtre de renommage</t>
       <t id="90990">Niveau de débogage :</t>
       <t id="90991">Aucun débogage</t>
       <t id="90992">Débogage</t>
       <t id="90993">Trace</t>
-      <t id="91010">Lorsqu'activé, attribuera des POI à chaque vaisseau abandonné nouvellement découvert ainsi qu'à tous ceux déjà connus</t>
-      <t id="91011">Les vaisseaux qui seront revendiqués doivent-ils avoir un POI assigné ?</t>
-      <t id="91020">Lorsqu'activé, attribuera des POI à chaque coffre nouvellement découvert ainsi qu'à tous ceux déjà connus</t>
+      <t id="91010">Lorsqu'activé, attribue un POI à chaque vaisseau abandonné signalé par l'un de vos pilotes, ainsi qu'à ceux signalés auparavant. Les vaisseaux que vous trouvez vous-même n'en reçoivent pas</t>
+      <t id="91011">Lorsqu'activé, un vaisseau ne reçoit pas de POI pendant que le vaisseau qui l'a trouvé envoie un soldat le revendiquer</t>
+      <t id="91020">Lorsqu'activé, attribue un POI à chaque boîte verrouillée trouvée par vos vaisseaux, ainsi qu'à toutes celles trouvées auparavant. Une nouvelle n'en reçoit pas si le vaisseau la collecte ou attend vos ordres</t>
       <t id="91030">Lorsqu'activé, attribuera des POI à chaque coffre de données nouvellement découvert ainsi qu'à tous ceux déjà connus</t>
       <t id="91101">Attribuera des POI à certains objets. Qui sait lesquels ?</t>
       <t id="91102">Case à cocher vraiment étrange. Qui sait ce qu'elle fait ?</t>
       <t id="91200">Attribuera un POI à tout coffre de données spécial \(DLC Pirate / Erlking\) connu mais pas encore déverrouillé, s'il est présent dans cette galaxie</t>
       <t id="91201">Le POI doit-il être attribué même si le coffre de données n'est pas encore connu ?</t>
+      <t id="91310">Où placer un nouveau POI lorsqu'il est assigné à une station, un portail, un vaisseau, une boîte verrouillée ou un coffre de données. Au-dessus de l'objet, le POI recouvre son icône sur la carte ; à côté, on peut cliquer sur les deux</t>
+      <t id="91320">Espace libre entre l'objet et le POI, calculé pour une sphère autour de l'objet d'un rayon d'au moins 200 m. Non utilisé au-dessus de l'objet</t>
+      <t id="91330">Place un POI créé en un point de la carte au-dessus du plan du secteur, ou en dessous avec une valeur négative</t>
       <t id="91910">La fenêtre de renommage apparaîtra près du POI sélectionné au lieu de la dernière position de la souris dans le menu contextuel</t>
     </page>
   </add>
