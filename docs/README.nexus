@@ -7,6 +7,7 @@ Marks abandoned ships, lockboxes, stations, and any point in space, either autom
 [*] [b]Creation of custom POIs[/b] on the map at any location or by assignment to objects (non-player stations, gates, abandoned ships, lockboxes).
 [*] [b]Automatic name generation[/b] for POIs based on the assigned object name or location coordinates.
 [*] [b]Automatic POI assignment[/b] to newly discovered abandoned ships, lockboxes, and data vaults, with optional exclusion during claim procedures for ships.
+[*] [b]Selectable position[/b] - a POI assigned to an object is placed above it or beside it (north, east, south or west), and a POI created on the map can be placed above or below the plane of the sector.
 [*] [b]Duplicate prevention[/b] - checks prevent creating multiple POIs at the same location.
 [*] [b]POI management tab[/b] in the Property Owned Information menu for centralized access to all your POIs.
 [*] [b]Context menu[/b] for POIs in space and on the map, with options to rename, self-destruct, or locate POIs.
@@ -25,6 +26,16 @@ Marks abandoned ships, lockboxes, stations, and any point in space, either autom
 [*] Available on Steam: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=2042901274]SirNukes Mod Support APIs[/url]
 [*] Available on Nexus Mods: [url=https://www.nexusmods.com/x4foundations/mods/503]Mod Support APIs[/url]
 [/list]
+[*] [b]Options Helper[/b]: Version 1.30 or higher by [url=https://next.nexusmods.com/profile/ChemODun/mods?gameId=2659]Chem O`Dun[/url].
+[list]
+[*] Available on Steam: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3715253556]Options Helper[/url]
+[*] Available on Nexus Mods: [url=https://www.nexusmods.com/x4foundations/mods/2089]Options Helper[/url]
+[/list]
+[*] [b]Print Extension List[/b]: Version 1.00 or higher by [url=https://next.nexusmods.com/profile/ChemODun/mods?gameId=2659]Chem O`Dun[/url].
+[list]
+[*] Available on Steam: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3770927339]Print Extension List[/url]
+[*] Available on Nexus Mods: [url=https://www.nexusmods.com/x4foundations/mods/2191]Print Extension List[/url]
+[/list]
 [/list]
 [size=3][u][b]Compatibility[/b][/u][/size]
 [list]
@@ -33,7 +44,7 @@ Marks abandoned ships, lockboxes, stations, and any point in space, either autom
 [size=3][u][i]Limitations[/i][/u][/size]
 [list]
 [*] As the standard [b]Rename[/b] window is used for renaming POIs, there is a standard game limitation on the name length that can be applied.
-[*] [b]POI[/b] is not attached to the assigned object, but there is a check implemented which will prevent a [b]POI[/b] from being created if there already exists a [b]POI[/b] close enough to the assigned object.
+[*] [b]POI[/b] is not attached to the assigned object, but there is a check implemented which will prevent a second [b]POI[/b] from being assigned to an object that already has one.
 [/list]
 [size=3][u][b]Installation[/b][/u][/size]
 [list]
@@ -69,7 +80,7 @@ The created [b]POI[/b] will be visible in space, on a map and in the [b]Player P
 [size=3][u][i]Managing POIs[/i][/u][/size]
 
 You can manage your created [b]POIs[/b] in space, on map and in the [b]Player POI[/b] tab of the Property Owned Information.
-All management actions (like renaming or self-destructing a `POI`) are available in the context menu, which can be accessed by right-clicking on a [b]POI[/b] in space, on the map or in the tab.
+All management actions (like renaming or self-destructing a [b]POI[/b]) are available in the context menu, which can be accessed by right-clicking on a [b]POI[/b] in space, on the map or in the tab.
 
 [img]https://raw.githubusercontent.com/chemodun/X4-PlayerPOI/refs/heads/main/docs/images/short_example.png[/img]
 
@@ -81,7 +92,7 @@ There is how the context menu for a [b]POI[/b] in space looks like:
 
 [size=2][u][i]Renaming a POI in space[/i][/u][/size]
 
-When you select "Rename" from the context menu of a [b]POI[/b] in space, a rename window will open, allowing you to enter a new name for the `POI`.
+When you select "Rename" from the context menu of a [b]POI[/b] in space, a rename window will open, allowing you to enter a new name for the [b]POI[/b].
 
 [img]https://raw.githubusercontent.com/chemodun/X4-PlayerPOI/refs/heads/main/docs/images/poi_rename_in_space.png[/img]
 
@@ -91,19 +102,19 @@ As soon as you enter a new name and confirm it, the [b]POI[/b] will be renamed.
 
 [size=3][u]Managing POIs on the map[/u][/size]
 
-Context menu for a [b]POI[/b] on the map is the same as in space, but with an additional option to center the map on the `POI`:
+Context menu for a [b]POI[/b] on the map is the same as in space, but with an additional option to center the map on the [b]POI[/b]:
 
 [img]https://raw.githubusercontent.com/chemodun/X4-PlayerPOI/refs/heads/main/docs/images/poi_context_menu_on_map.png[/img]
 
 [size=3][u]Managing POIs in the Player POI tab[/u][/size]
 
-There is an additional tab in the Property Owned Information called `Player POI`, where you can see all your created [b]POIs[/b] in one place. You can also manage your [b]POIs[/b] from this tab using the same context menu as in space and on the map.
+There is an additional tab in the Property Owned Information called [b]Player POI[/b], where you can see all your created [b]POIs[/b] in one place. You can also manage your [b]POIs[/b] from this tab using the same context menu as in space and on the map.
 
 [img]https://raw.githubusercontent.com/chemodun/X4-PlayerPOI/refs/heads/main/docs/images/poi_tab_in_property_owned.png[/img]
 
 [size=2][u][i]Self-destructing a POI[/i][/u][/size]
 
-When you select "Self-destruct" from the context menu of a `POI`, the [b]POI[/b] will be immediately removed from the game. This action cannot be undone, so use it with caution.
+When you select "Self-destruct" from the context menu of a [b]POI[/b], the [b]POI[/b] will be immediately removed from the game. This action cannot be undone, so use it with caution.
 There is an example of a [b]POI[/b] that is about to be self-destructed in the following screenshot:
 
 [img]https://raw.githubusercontent.com/chemodun/X4-PlayerPOI/refs/heads/main/docs/images/poi_context_menu_on_tab.png[/img]
@@ -114,7 +125,7 @@ And here is how the list of [b]POIs[/b] looks like after the [b]POI[/b] has been
 
 [size=2][u][i]Renaming a POI from the "Player POI" tab[/i][/u][/size]
 
-When you select "Rename" from the context menu of a [b]POI[/b] in the [b]Player POI[/b] tab, a rename window will open, allowing you to enter a new name for the `POI`.
+When you select "Rename" from the context menu of a [b]POI[/b] in the [b]Player POI[/b] tab, a rename window will open, allowing you to enter a new name for the [b]POI[/b].
 
 [img]https://raw.githubusercontent.com/chemodun/X4-PlayerPOI/refs/heads/main/docs/images/poi_rename_on_tab.png[/img]
 
@@ -144,10 +155,21 @@ There are three options group under the [b]Automatic POI assignment when:[/b] se
 [list]
 [*] [b]Found an abandoned ship[/b] - when enabled, a [b]POI[/b] will be automatically assigned to any found abandoned ship. But moreover, all already known abandoned ships will be assigned with `POI`s on enabling this option.
 [/list]
-  This option has an additional sub-option `Only if no claim procedure is initiated`, which will only assign `POI`s to abandoned ships that are not currently being claimed by player. This means that if the player set a claim procedure on an abandoned ship as default action or selected this action by event menu, the [b]POI[/b] will not be assigned to such ship.
+  This option has an additional sub-option [b]Only if no claim procedure is initiated[/b], which will only assign `POI`s to abandoned ships that are not currently being claimed by player. This means that if the player set a claim procedure on an abandoned ship as default action or selected this action by event menu, the [b]POI[/b] will not be assigned to such ship.
 [list]
 [*] [b]Found a lockbox[/b] - when enabled, a [b]POI[/b] will be automatically assigned to any found lockbox. And similarly to previous, all already known lockboxes will be assigned with `POI`s on enabling this option.
 [*] [b]Found a data vault[/b] - when enabled, a [b]POI[/b] will be automatically assigned to any found data vault. And similarly to previous, all already known data vaults (after installing the version 8.00.04) will be assigned with `POI`s on enabling this option.
+[/list]
+[size=3][u]Position of a new POI[/u][/size]
+
+These options apply to the `POI`s created from now on, the existing ones stay where they are.
+[list]
+[*] [b]POI assigned to an object[/b] - [b]Above the object[/b] (default) or to the [b]North[/b], [b]East[/b], [b]South[/b] or [b]West[/b] of it. Above the object, the [b]POI[/b] lies on the icon of the object on the map, so a click there selects the [b]POI[/b]. Beside the object, both can be clicked.
+[/list]
+  [img]https://raw.githubusercontent.com/chemodun/X4-PlayerPOI/refs/heads/main/docs/images/poi_beside_object_on_map.png[/img]
+[list]
+[*] [b]Distance beside the object[/b] - the clear space between the object and the [b]POI[/b], 0 to 20 km (default 2 km). It is reckoned for a sphere around the object with a radius of at least 200 m, so a long narrow object leaves more space at its sides. Not used above the object.
+[*] [b]Height of a POI created on the map[/b] - places a [b]POI[/b] created with [b]Create POI at ...[/b] above the plane of the sector, or below it with a negative value, -50 to 50 km (default 0). The menu entry shows the resulting coordinates.
 [/list]
 [size=3][u]Other[/u][/size]
 
@@ -184,6 +206,18 @@ In addition, for the resolving issues, you can enable debug logging in the optio
 [/list]
 [size=3][u][b]Changelog[/b][/u][/size]
 
+[size=3][u][i][Unreleased][/i][/u][/size]
+[list]
+[*] [b]Added[/b]
+[list]
+[*] Option for the position of a POI assigned to an object: above it or beside it, with a selectable distance
+[*] Option for the height of a POI created on the map
+[/list]
+[*] [b]Changed[/b]
+[list]
+[*] [b]Options Helper[/b] and [b]Print Extension List[/b] are required
+[/list]
+[/list]
 [size=3][u][i][8.00.04] - 2026-07-22[/i][/u][/size]
 [list]
 [*] [b]Added[/b]
