@@ -153,18 +153,18 @@ Where the [b]Player POI[/b] options menu looks like this:
 
 There are three options group under the [b]Automatic POI assignment when:[/b] section:
 [list]
-[*] [b]Found an abandoned ship[/b] - when enabled, a [b]POI[/b] will be automatically assigned to any found abandoned ship. But moreover, all already known abandoned ships will be assigned with `POI`s on enabling this option.
+[*] [b]Found an abandoned ship[/b] - when enabled, a [b]POI[/b] will be automatically assigned to every abandoned ship that one of your pilots reports. Enabling the option also marks the ones reported before. A ship you find yourself while flying gets none.
 [/list]
-  This option has an additional sub-option [b]Only if no claim procedure is initiated[/b], which will only assign `POI`s to abandoned ships that are not currently being claimed by player. This means that if the player set a claim procedure on an abandoned ship as default action or selected this action by event menu, the [b]POI[/b] will not be assigned to such ship.
+  This option has an additional sub-option [b]Only if no claim procedure is initiated[/b], which will only assign `POI`s to abandoned ships that are not currently being claimed by player. This means that if the player set a claim procedure on an abandoned ship as default action or selected this action by event menu, the [b]POI[/b] will not be assigned to such ship. A claim ordered with [b]Claim[/b] in the context menu of the ship is not recognized.
 [list]
-[*] [b]Found a lockbox[/b] - when enabled, a [b]POI[/b] will be automatically assigned to any found lockbox. And similarly to previous, all already known lockboxes will be assigned with `POI`s on enabling this option.
+[*] [b]Found a lockbox[/b] - when enabled, a [b]POI[/b] will be automatically assigned to any found lockbox. And similarly to previous, all already known lockboxes will be assigned with `POI`s on enabling this option. A newly found lockbox gets none when the response of the ship is to collect it or to wait for your orders.
 [*] [b]Found a data vault[/b] - when enabled, a [b]POI[/b] will be automatically assigned to any found data vault. And similarly to previous, all already known data vaults (after installing the version 8.00.04) will be assigned with `POI`s on enabling this option.
 [/list]
 [size=3][u]Position of a new POI[/u][/size]
 
 These options apply to the `POI`s created from now on, the existing ones stay where they are.
 [list]
-[*] [b]POI assigned to an object[/b] - [b]Above the object[/b] (default) or to the [b]North[/b], [b]East[/b], [b]South[/b] or [b]West[/b] of it. Above the object, the [b]POI[/b] lies on the icon of the object on the map, so a click there selects the [b]POI[/b]. Beside the object, both can be clicked.
+[*] [b]POI assigned to an object[/b] - to the [b]North[/b], [b]East[/b] (default), [b]South[/b] or [b]West[/b] of it, or [b]Above the object[/b] as in the versions before. Above the object, the [b]POI[/b] lies on the icon of the object on the map, so a click there selects the [b]POI[/b]. Beside the object, both can be clicked.
 [/list]
   [img]https://raw.githubusercontent.com/chemodun/X4-PlayerPOI/refs/heads/main/docs/images/poi_beside_object_on_map.png[/img]
 [list]
@@ -215,7 +215,13 @@ In addition, for the resolving issues, you can enable debug logging in the optio
 [/list]
 [*] [b]Changed[/b]
 [list]
+[*] A POI assigned to an object is placed to the east of it, no longer above it, so the object itself can be clicked on the map
 [*] [b]Options Helper[/b] and [b]Print Extension List[/b] are required
+[/list]
+[*] [b]Fixed[/b]
+[list]
+[*] Abandoned ships found by ships of other factions no longer create a POI
+[*] Enabling [b]Found an abandoned ship[/b] no longer marks a ship that its finder is just claiming when [b]Only if no claim procedure is initiated[/b] is set
 [/list]
 [/list]
 [size=3][u][i][8.00.04] - 2026-07-22[/i][/u][/size]
