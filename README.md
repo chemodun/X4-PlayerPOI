@@ -206,6 +206,8 @@ In addition, for the resolving issues, you can enable debug logging in the optio
 - **Changed**
   - A POI assigned to an object is placed to the east of it, no longer above it, so the object itself can be clicked on the map
   - `Options Helper` and `Print Extension List` are required
+- **Fixed**
+  - Abandoned ships found by ships of other factions no longer create a POI
 
 ### [8.00.04] - 2026-07-22
 
