@@ -43,6 +43,10 @@ Marks abandoned ships, lockboxes, stations, and any point in space, either autom
 - **Steam Workshop**: [Player POI](https://steamcommunity.com/sharedfiles/filedetails/?id=3672692813)
 - **Nexus Mods**: [Player POI](https://www.nexusmods.com/x4foundations/mods/1990)
 
+## Save state
+
+**No** (removing the extension does not break saves).
+
 ## Usage
 
 ### Creating a POI on the map
@@ -192,9 +196,9 @@ In addition, for the resolving issues, you can enable debug logging in the optio
 
 ## Acknowledgements
 
-- [EGOSOFT](https://www.egosoft.com) — for the X series.
-- [kuertee](https://next.nexusmods.com/profile/kuertee?gameId=2659) — for the `UI Extensions and HUD` that makes this extension possible.
-- [SirNukes](https://next.nexusmods.com/profile/sirnukes?gameId=2659) — for the `Mod Support APIs` that power the UI hooks.
+- [EGOSOFT](https://www.egosoft.com) - for the X series.
+- [kuertee](https://next.nexusmods.com/profile/kuertee?gameId=2659) - for the `UI Extensions and HUD` that makes this extension possible.
+- [SirNukes](https://next.nexusmods.com/profile/sirnukes?gameId=2659) - for the `Mod Support APIs` that power the UI hooks.
 
 ## Changelog
 
