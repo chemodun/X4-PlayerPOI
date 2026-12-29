@@ -22,6 +22,11 @@
               <set_value name="$isInitializedAt" exact="player.age" />
               <reset_cue cue="this" />
             </do_if>
+            <do_for_each name="$known" in="player.entity.$playerPoiAssigned.keys.list">
+              <do_if value="not @$known.exists or not @player.entity.$playerPoiAssigned.{$known}.exists">
+                <remove_value name="player.entity.$playerPoiAssigned.{$known}" />
+              </do_if>
+            </do_for_each>
           </actions>
         </cue>
 
@@ -69,7 +74,7 @@
             <do_if value="player.entity.$playerPoi.$placeHeight? == false">
               <set_value name="player.entity.$playerPoi.$placeHeight" exact="0" />
             </do_if>
-            <!-- object = its POI; apart from the options, because the UI reads those -->
+            <!-- object = its POI and POI = its object; apart from the options, because the UI reads those -->
             <do_if value="@player.entity.$playerPoiAssigned == null">
               <set_value name="player.entity.$playerPoiAssigned" exact="table[]" />
             </do_if>

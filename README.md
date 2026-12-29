@@ -161,7 +161,7 @@ These options apply to the `POI`s created from now on, the existing ones stay wh
 
   ![POI beside a station on the map](docs/images/poi_beside_object_on_map.png)
 
-- `Distance beside the object` - how far from the edge of the object the `POI` is placed, 0 to 20 km (default 2 km). Not used above the object.
+- `Distance beside the object` - the clear space between the object and the `POI`, 0 to 20 km (default 2 km). It is reckoned for a sphere around the object with a radius of at least 200 m, so a long narrow object leaves more space at its sides. Not used above the object.
 
 - `Height of a POI created on the map` - places a `POI` created with `Create POI at ...` above the plane of the sector, or below it with a negative value, -50 to 50 km (default 0). The menu entry shows the resulting coordinates.
 

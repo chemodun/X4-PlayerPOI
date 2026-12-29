@@ -246,18 +246,21 @@
               <debug_text text="'PlayerPoi: Is_POI_Assigned_On_Object. Object %s has POI %s'.[@$object.debugname, player.entity.$playerPoiAssigned.{$object}.debugname]" chance="$debugChance" filter="scripts" />
             </do_if>
             <do_elseif value="$object? and @$object != null and $object.exists">
-              <find_object name="$poiNearby" macro="macro.player_poi_01_macro" space="$object.sector" sortbyvalue="loop.element.distanceto.{$object}" />
-              <debug_text text="'PlayerPoi: Is_POI_Assigned_On_Object. Found nearby POI: %s'.[@$poiNearby.debugname]" chance="$debugChance" filter="scripts" />
-              <do_if value="$poiNearby? and @$poiNearby != null">
-                <set_value name="$distance" exact="$poiNearby.distanceto.{$object}" />
-                <set_value name="$threshold" exact="[@$object.size / 2, $poiObjectMinRadius].max + $poiDistanceAdditive * 2" />
-                <set_value name="$deltaZ" exact="if $poiObjectMinRadius gt @$object.size then $poiObjectMinRadius else 0" />
-                <set_value name="$threshold" exact="$threshold + $deltaZ / 2" />
-                <set_value name="$result" exact="$distance le $threshold" />
-                <debug_text text="'PlayerPoi: Is_POI_Assigned_On_Object. POI exist on distance %s to object %s, with threshold %s, and result %s'.
-                [@$distance, @$object.debugname, @$threshold, @$result]" chance="$debugChance" filter="scripts" />
-              </do_if>
-              <remove_value name="$distance" />
+              <set_value name="$threshold" exact="[@$object.size / 2, $poiObjectMinRadius].max + $poiDistanceAdditive * 2" />
+              <set_value name="$threshold" exact="$threshold + (if $poiObjectMinRadius gt @$object.size then $poiObjectMinRadius / 2 else 0m)" />
+              <find_object name="$poisNearby" macro="macro.player_poi_01_macro" space="$object.sector" multiple="true">
+                <match_distance object="$object" max="$threshold" />
+              </find_object>
+              <!-- one that belongs to another object does not count -->
+              <do_for_each name="$poiNearby" in="$poisNearby">
+                <do_if value="not @player.entity.$playerPoiAssigned.{$poiNearby}.exists">
+                  <set_value name="$result" exact="true" />
+                  <debug_text text="'PlayerPoi: Is_POI_Assigned_On_Object. Found nearby POI %s of object %s within %s'.[$poiNearby.debugname, @$object.debugname, $threshold]" chance="$debugChance" filter="scripts" />
+                  <break />
+                </do_if>
+              </do_for_each>
+              <remove_value name="$poiNearby" />
+              <remove_value name="$poisNearby" />
               <remove_value name="$threshold" />
             </do_elseif>
             <return value="$result" />
@@ -295,13 +298,8 @@
               <do_if value="$poi? and @$poi != null">
                 <set_value name="$name" exact="{1972092414, 112}.[$prefix, $object.knownname, $object.idcode, $sector.knownname]" />
                 <set_object_name object="$poi" name="$name" />
-                <do_for_each name="$known" in="player.entity.$playerPoiAssigned.keys.list">
-                  <do_if value="not @$known.exists or not @player.entity.$playerPoiAssigned.{$known}.exists">
-                    <remove_value name="player.entity.$playerPoiAssigned.{$known}" />
-                  </do_if>
-                </do_for_each>
                 <set_value name="player.entity.$playerPoiAssigned.{$object}" exact="$poi" />
-                <remove_value name="$known" />
+                <set_value name="player.entity.$playerPoiAssigned.{$poi}" exact="$object" />
                 <debug_text text="'PlayerPoi: created POI %s with name %s on side: %s, distance: %s'.[@$poi, $name, $side, @$distance]" chance="$debugChance" filter="scripts" />
                 <remove_value name="$name" />
               </do_if>
