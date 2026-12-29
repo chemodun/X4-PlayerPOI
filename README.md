@@ -28,7 +28,7 @@ Marks abandoned ships, lockboxes, stations, and any point in space, either autom
 - **Print Extension List**: Version 1.00 or higher by [Chem O`Dun](https://next.nexusmods.com/profile/ChemODun/mods?gameId=2659).
   - Available on Steam: [Print Extension List](https://steamcommunity.com/sharedfiles/filedetails/?id=3770927339)
   - Available on Nexus Mods: [Print Extension List](https://www.nexusmods.com/x4foundations/mods/2191)
-- **Lua Log API**: Version 1.00 or higher by [Chem O`Dun](https://next.nexusmods.com/profile/ChemODun/mods?gameId=2659).
+- **Lua Log API**: Version 1.01 or higher by [Chem O`Dun](https://next.nexusmods.com/profile/ChemODun/mods?gameId=2659).
   - Available on Steam: [Lua Log API](https://steamcommunity.com/sharedfiles/filedetails/?id=3823580916)
   - Available on Nexus Mods: [Lua Log API](https://www.nexusmods.com/x4foundations/mods/2473)
 
@@ -217,7 +217,6 @@ In addition, for the resolving issues, you can enable debug logging in the optio
 - **Fixed**
   - Abandoned ships found by ships of other factions no longer create a POI
   - With `Only if no claim procedure is initiated` set, a ship gets its POI when the claim fails
-  - No POI any more for a ship that is being claimed when another ship finds it, with the same option set
   - Enabling `Found an abandoned ship` no longer marks a ship that its finder is just claiming when `Only if no claim procedure is initiated` is set
 
 ### [8.00.04] - 2026-07-22
