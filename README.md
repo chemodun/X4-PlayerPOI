@@ -147,7 +147,7 @@ There are three options group under the `Automatic POI assignment when:` section
 
 - `Found an abandoned ship` - when enabled, a `POI` will be automatically assigned to any found abandoned ship. But moreover, all already known abandoned ships will be assigned with `POI`s on enabling this option.
 
-  This option has an additional sub-option `Only if no claim procedure is initiated`, which will only assign `POI`s to abandoned ships that are not currently being claimed by player. This means that if the player set a claim procedure on an abandoned ship as default action or selected this action by event menu, the `POI` will not be assigned to such ship.
+  This option has an additional sub-option `Only if no claim procedure is initiated`, which will only assign `POI`s to abandoned ships that are not currently being claimed by player. This means that if the player set a claim procedure on an abandoned ship as default action or selected this action by event menu, the `POI` will not be assigned to such ship. A claim ordered with `Claim` in the context menu of the ship is not recognized.
 
 - `Found a lockbox` - when enabled, a `POI` will be automatically assigned to any found lockbox. And similarly to previous, all already known lockboxes will be assigned with `POI`s on enabling this option. A newly found lockbox gets none when the ship collects it or waits for your orders there.
 
@@ -208,7 +208,7 @@ In addition, for the resolving issues, you can enable debug logging in the optio
   - `Options Helper` and `Print Extension List` are required
 - **Fixed**
   - Abandoned ships found by ships of other factions no longer create a POI
-  - Enabling `Found an abandoned ship` no longer marks a ship that is just being claimed when `Only if no claim procedure is initiated` is set
+  - Enabling `Found an abandoned ship` no longer marks a ship that its finder is just claiming when `Only if no claim procedure is initiated` is set
 
 ### [8.00.04] - 2026-07-22
 
