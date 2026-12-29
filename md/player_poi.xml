@@ -234,14 +234,18 @@
         </cue>
 
 
-        <library name="Is_POI_Assigned_On_Object" purpose="run_actions" version="1">
+        <library name="Is_POI_Assigned_On_Object" purpose="run_actions" version="2">
           <params>
             <param name="object" />
           </params>
           <actions>
             <include_actions ref="md.Player_POI_Interface.Get_Variables" />
             <set_value name="$result" exact="false" />
-            <do_if value="$object? and @$object != null and $object.exists">
+            <do_if value="@player.entity.$playerPoiAssigned.{$object}.exists">
+              <set_value name="$result" exact="true" />
+              <debug_text text="'PlayerPoi: Is_POI_Assigned_On_Object. Object %s has POI %s'.[@$object.debugname, player.entity.$playerPoiAssigned.{$object}.debugname]" chance="$debugChance" filter="scripts" />
+            </do_if>
+            <do_elseif value="$object? and @$object != null and $object.exists">
               <find_object name="$poiNearby" macro="macro.player_poi_01_macro" space="$object.sector" sortbyvalue="loop.element.distanceto.{$object}" />
               <debug_text text="'PlayerPoi: Is_POI_Assigned_On_Object. Found nearby POI: %s'.[@$poiNearby.debugname]" chance="$debugChance" filter="scripts" />
               <do_if value="$poiNearby? and @$poiNearby != null">
@@ -255,12 +259,12 @@
               </do_if>
               <remove_value name="$distance" />
               <remove_value name="$threshold" />
-            </do_if>
+            </do_elseif>
             <return value="$result" />
           </actions>
         </library>
 
-        <library name="Assign_POI_On_Object" purpose="run_actions" version="1">
+        <library name="Assign_POI_On_Object" purpose="run_actions" version="2">
           <params>
             <param name="object" />
             <param name="prefix" default="{1972092414, 100}" />
@@ -272,16 +276,38 @@
               <set_value name="$distance" exact="[@$object.size / 2, $poiObjectMinRadius].max + $poiDistanceAdditive" />
               <set_value name="$sector" exact="$object.sector" />
               <set_value name="$deltaZ" exact="if $poiObjectMinRadius gt @$object.size then $poiObjectMinRadius else 0" />
+              <set_value name="$side" exact="player.entity.$playerPoi.$placeSide" />
+              <create_position name="$place" object="$object" space="$sector" />
+              <do_if value="$side == 'above'">
+                <set_value name="$place" exact="position.[$place.x, $place.y + $distance, $place.z + $deltaZ]" />
+              </do_if>
+              <do_else>
+                <set_value name="$distance" exact="$distance + (player.entity.$playerPoi.$placeDistance)km" />
+                <set_value name="$place"
+                  exact="position.[
+                    $place.x + (if $side == 'east' then $distance else if $side == 'west' then -$distance else 0m),
+                    $place.y,
+                    $place.z + (if $side == 'north' then $distance else if $side == 'south' then -$distance else 0m)]" />
+              </do_else>
               <create_object name="$poi" owner="faction.player" macro="macro.player_poi_01_macro" sector="$sector">
-                <position x="$object.relativeposition.{$sector}.x" y="$object.relativeposition.{$sector}.y + $distance" z="$object.relativeposition.{$sector}.z + $deltaZ" />
+                <position value="$place" />
               </create_object>
               <do_if value="$poi? and @$poi != null">
                 <set_value name="$name" exact="{1972092414, 112}.[$prefix, $object.knownname, $object.idcode, $sector.knownname]" />
                 <set_object_name object="$poi" name="$name" />
-                <debug_text text="'PlayerPoi: created POI %s with name %s on distance: %s'.[@$poi, $name, @$distance]" chance="$debugChance" filter="scripts" />
+                <do_for_each name="$known" in="player.entity.$playerPoiAssigned.keys.list">
+                  <do_if value="not @player.entity.$playerPoiAssigned.{$known}.exists">
+                    <remove_value name="player.entity.$playerPoiAssigned.{$known}" />
+                  </do_if>
+                </do_for_each>
+                <set_value name="player.entity.$playerPoiAssigned.{$object}" exact="$poi" />
+                <remove_value name="$known" />
+                <debug_text text="'PlayerPoi: created POI %s with name %s on side: %s, distance: %s'.[@$poi, $name, $side, @$distance]" chance="$debugChance" filter="scripts" />
                 <remove_value name="$name" />
               </do_if>
               <set_value name="$result" exact="$poi" />
+              <remove_value name="$side" />
+              <remove_value name="$place" />
               <remove_value name="$distance" />
               <remove_value name="$sector" />
               <remove_value name="$poi" />

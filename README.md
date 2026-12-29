@@ -7,6 +7,7 @@ Marks abandoned ships, lockboxes, stations, and any point in space, either autom
 - **Creation of custom POIs** on the map at any location or by assignment to objects (non-player stations, gates, abandoned ships, lockboxes).
 - **Automatic name generation** for POIs based on the assigned object name or location coordinates.
 - **Automatic POI assignment** to newly discovered abandoned ships, lockboxes, and data vaults, with optional exclusion during claim procedures for ships.
+- **Selectable position** - a POI assigned to an object is placed above it or beside it (north, east, south or west), and a POI created on the map can be placed above or below the plane of the sector.
 - **Duplicate prevention** - checks prevent creating multiple POIs at the same location.
 - **POI management tab** in the Property Owned Information menu for centralized access to all your POIs.
 - **Context menu** for POIs in space and on the map, with options to rename, self-destruct, or locate POIs.
@@ -21,6 +22,12 @@ Marks abandoned ships, lockboxes, stations, and any point in space, either autom
 - **Mod Support APIs**: Version 1.95 or higher by [SirNukes](https://next.nexusmods.com/profile/sirnukes?gameId=2659).
   - Available on Steam: [SirNukes Mod Support APIs](https://steamcommunity.com/sharedfiles/filedetails/?id=2042901274)
   - Available on Nexus Mods: [Mod Support APIs](https://www.nexusmods.com/x4foundations/mods/503)
+- **Options Helper**: Version 1.30 or higher by [Chem O`Dun](https://next.nexusmods.com/profile/ChemODun/mods?gameId=2659).
+  - Available on Steam: [Options Helper](https://steamcommunity.com/sharedfiles/filedetails/?id=3715253556)
+  - Available on Nexus Mods: [Options Helper](https://www.nexusmods.com/x4foundations/mods/2089)
+- **Print Extension List**: Version 1.00 or higher by [Chem O`Dun](https://next.nexusmods.com/profile/ChemODun/mods?gameId=2659).
+  - Available on Steam: [Print Extension List](https://steamcommunity.com/sharedfiles/filedetails/?id=3770927339)
+  - Available on Nexus Mods: [Print Extension List](https://www.nexusmods.com/x4foundations/mods/2191)
 
 ## Compatibility
 
@@ -29,7 +36,7 @@ Marks abandoned ships, lockboxes, stations, and any point in space, either autom
 ### Limitations
 
 - As the standard `Rename` window is used for renaming POIs, there is a standard game limitation on the name length that can be applied.
-- `POI` is not attached to the assigned object, but there is a check implemented which will prevent a `POI` from being created if there already exists a `POI` close enough to the assigned object.
+- `POI` is not attached to the assigned object, but there is a check implemented which will prevent a second `POI` from being assigned to an object that already has one.
 
 ## Installation
 
@@ -146,6 +153,18 @@ There are three options group under the `Automatic POI assignment when:` section
 
 - `Found a data vault` - when enabled, a `POI` will be automatically assigned to any found data vault. And similarly to previous, all already known data vaults (after installing the version 8.00.04) will be assigned with `POI`s on enabling this option.
 
+#### Position of a new POI
+
+These options apply to the `POI`s created from now on, the existing ones stay where they are.
+
+- `POI assigned to an object` - `Above the object` (default) or to the `North`, `East`, `South` or `West` of it. Above the object, the `POI` lies on the icon of the object on the map, so a click there selects the `POI`. Beside the object, both can be clicked.
+
+  ![POI beside a station on the map](docs/images/poi_beside_object_on_map.png)
+
+- `Distance beside the object` - how far from the edge of the object the `POI` is placed, 0 to 20 km (default 2 km). Not used above the object.
+
+- `Height of a POI created on the map` - places a `POI` created with `Create POI at ...` above the plane of the sector, or below it with a negative value, -50 to 50 km (default 0). The menu entry shows the resulting coordinates.
+
 #### Other
 
 In this section, you can enable or disable `optimized` rename window location, which will make the rename window appear near the selected `POI` instead of the last mouse position.
@@ -178,6 +197,14 @@ In addition, for the resolving issues, you can enable debug logging in the optio
 - [SirNukes](https://next.nexusmods.com/profile/sirnukes?gameId=2659) — for the `Mod Support APIs` that power the UI hooks.
 
 ## Changelog
+
+### [Unreleased]
+
+- **Added**
+  - Option for the position of a POI assigned to an object: above it or beside it, with a selectable distance
+  - Option for the height of a POI created on the map
+- **Changed**
+  - `Options Helper` and `Print Extension List` are required
 
 ### [8.00.04] - 2026-07-22
 

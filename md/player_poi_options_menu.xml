@@ -3,7 +3,6 @@
   <cues>
     <cue name="Init" instantiate="false" version="1">
       <actions>
-        <set_value name="$debugLevelIndexes" exact="['none', 'debug', 'trace']" />
       </actions>
       <cues>
         <cue name="Register_Menu" instantiate="true" version="1">
@@ -23,345 +22,256 @@
           </actions>
         </cue>
 
-        <cue name="Player_Poi_Options_Menu" instantiate="true" version="2">
+        <cue name="Player_Poi_Options_Menu" instantiate="true" version="3">
           <conditions>
             <event_cue_signalled />
           </conditions>
           <actions>
             <include_actions ref="md.Player_POI_Interface.Get_Variables" />
-            <debug_text text="'PlayerPoi Options: Opening PlayerPoi Options Menu'" context="false" filter="scripts" chance="$debugChance" />
-            <debug_text
-              text="'PlayerPoi Options: Current options: %s' . [@player.entity.$playerPoi]"
-              context="false" filter="scripts" chance="$debugChance" />
-            <create_list name="$debugLevelOptions" />
-            <do_for_each name="$indexValue" in="$debugLevelIndexes" counter="$index">
-              <do_if value="$index == 1">
-                <set_value name="$textValue" exact="{1972092414, 90991}" />
-              </do_if>
-              <do_elseif value="$index == 2">
-                <set_value name="$textValue" exact="{1972092414, 90992}" />
-              </do_elseif>
-              <do_else>
-                <set_value name="$textValue" exact="{1972092414, 90993}" />
-              </do_else>
-              <append_to_list name="$debugLevelOptions"
-                exact="table[ $text = $textValue, $value = $indexValue ]" />
-            </do_for_each>
-            <set_value name="$debugLevelCurrentIndex" exact="$debugLevelIndexes.indexof.{@player.entity.$playerPoi.$debugLevel}" />
-            <do_if value="$debugLevelCurrentIndex == 0">
-              <set_value name="$debugLevelCurrentIndex" exact="1" />
-            </do_if>
+            <set_value name="$cfg" exact="player.entity.$playerPoi" />
+            <debug_text text="'PlayerPoi Options: Current options: %s' . [$cfg]" context="false" filter="scripts" chance="$debugChance" />
 
-            <run_actions ref="Add_Title_Row">
+            <run_actions ref="md.Options_Helper.Add_Title_Row">
               <param name="title" value="{1972092414, 90000}" />
             </run_actions>
-
-            <signal_cue_instantly cue="md.Simple_Menu_API.Add_Row" />
-            <signal_cue_instantly cue="md.Simple_Menu_API.Make_CheckBox"
-              param="table[
-                  $id = 'player_poi_assign_abandoned',
-                  $checked = @player.entity.$playerPoi.$assignAbandoned,
-                  $col = 1,
-                  $width = 'Helper.standardButtonHeight',
-                  $height = 'Helper.standardButtonHeight',
-                  $mouseOverText = {1972092414, 91010},
-                  $onClick = Player_Poi_On_Checkbox_Change
-                ]" />
-            <signal_cue_instantly cue="md.Simple_Menu_API.Make_Text"
-              param="table[
-                $col = 2,
-                $colSpan = 5,
-                $text = {1015, 263},
-                $mouseOverText = {1972092414, 91010},
-              ]" />
-            <signal_cue_instantly cue="md.Simple_Menu_API.Make_CheckBox"
-              param="table[
-                $id = 'player_poi_assign_abandoned_no_claim',
-                $checked = @player.entity.$playerPoi.$assignAbandonedNoClaim,
-                $col = 7,
-                $width = 'Helper.standardButtonHeight',
-                $height = 'Helper.standardButtonHeight',
-                $mouseOverText = {1972092414, 91011},
-                $onClick = Player_Poi_On_Checkbox_Change
-                ]" />
-            <signal_cue_instantly cue="md.Simple_Menu_API.Make_Text"
-              param="table[
-                $col = 8,
-                $colSpan = 5,
-                $text = {1972092414, 90011},
-                $mouseOverText = {1972092414, 91011},
-              ]" />
-            <include_actions ref="Add_Empty_Row" />
-            <signal_cue_instantly cue="md.Simple_Menu_API.Add_Row" />
-            <signal_cue_instantly cue="md.Simple_Menu_API.Make_CheckBox"
-              param="table[
-                  $id = 'player_poi_assign_lockboxes',
-                  $checked = @player.entity.$playerPoi.$assignLockboxes,
-                  $col = 1,
-                  $width = 'Helper.standardButtonHeight',
-                  $height = 'Helper.standardButtonHeight',
-                  $mouseOverText = {1972092414, 91020},
-                  $onClick = Player_Poi_On_Checkbox_Change
-                ]" />
-            <signal_cue_instantly cue="md.Simple_Menu_API.Make_Text"
-              param="table[
-                $col = 2,
-                $colSpan = 11,
-                $text = {1015, 269},
-                $mouseOverText = {1972092414, 91020},
-              ]" />
-            <include_actions ref="Add_Empty_Row" />
-            <signal_cue_instantly cue="md.Simple_Menu_API.Add_Row" />
-            <signal_cue_instantly cue="md.Simple_Menu_API.Make_CheckBox"
-              param="table[
-                  $id = 'player_poi_assign_data_vaults',
-                  $checked = @player.entity.$playerPoi.$assignDataVaults,
-                  $col = 1,
-                  $width = 'Helper.standardButtonHeight',
-                  $height = 'Helper.standardButtonHeight',
-                  $mouseOverText = {1972092414, 91030},
-                  $onClick = Player_Poi_On_Checkbox_Change
-                ]" />
-            <signal_cue_instantly cue="md.Simple_Menu_API.Make_Text"
-              param="table[
-                $col = 2,
-                $colSpan = 11,
-                $text = {1972092414, 90012},
-                $mouseOverText = {1972092414, 91030},
-              ]" />
-            <include_actions ref="Add_Empty_Row" />
-
-            <run_actions ref="Add_Title_Row">
-              <param name="title" value="{1972092414, 90100}" />
+            <run_actions ref="md.Options_Helper.Add_Checkbox">
+              <param name="id" value="'assignAbandoned'" />
+              <param name="col" value="1" />
+              <param name="textColSpan" value="5" />
+              <param name="text" value="{1015, 263}" />
+              <param name="mouseOverText" value="{1972092414, 91010}" />
+              <param name="data" value="$cfg" />
+              <param name="handle" value="Handle_Checkbox_Changed" />
+            </run_actions>
+            <run_actions ref="md.Options_Helper.Add_Checkbox">
+              <param name="id" value="'assignAbandonedNoClaim'" />
+              <param name="col" value="7" />
+              <param name="textColSpan" value="5" />
+              <param name="text" value="{1972092414, 90011}" />
+              <param name="mouseOverText" value="{1972092414, 91011}" />
+              <param name="data" value="$cfg" />
+              <param name="handle" value="Handle_Checkbox_Changed" />
+            </run_actions>
+            <run_actions ref="md.Options_Helper.Add_Checkbox">
+              <param name="id" value="'assignLockboxes'" />
+              <param name="col" value="1" />
+              <param name="textColSpan" value="11" />
+              <param name="text" value="{1015, 269}" />
+              <param name="mouseOverText" value="{1972092414, 91020}" />
+              <param name="data" value="$cfg" />
+              <param name="handle" value="Handle_Checkbox_Changed" />
+            </run_actions>
+            <run_actions ref="md.Options_Helper.Add_Checkbox">
+              <param name="id" value="'assignDataVaults'" />
+              <param name="col" value="1" />
+              <param name="textColSpan" value="11" />
+              <param name="text" value="{1972092414, 90012}" />
+              <param name="mouseOverText" value="{1972092414, 91030}" />
+              <param name="data" value="$cfg" />
+              <param name="handle" value="Handle_Checkbox_Changed" />
             </run_actions>
 
-            <signal_cue_instantly cue="md.Simple_Menu_API.Add_Row" />
-            <signal_cue_instantly
-              cue="md.Simple_Menu_API.Make_Button"
-              param="table[
-                  $id = 'player_poi_assign_on_hidden',
-                  $col = 2,
-                  $colSpan = 4,
-                  $height = 'Helper.standardButtonHeight',
-                  $active = true,
-                  $text = table[
-                    $text   = {1972092414, 90101},
-                    $halign = 'center',
-                  ],
-                  $mouseOverText = {1972092414, 91101},
-                  $onClick = Player_Poi_On_Button_Click,
-              ]" />
-            <signal_cue_instantly cue="md.Simple_Menu_API.Make_CheckBox"
-              param="table[
-                  $id = 'player_poi_assign_on_hidden_all',
-                  $checked = @player.entity.$playerPoi.$assignHiddenAll,
-                  $col = 7,
-                  $width = 'Helper.standardButtonHeight',
-                  $height = 'Helper.standardButtonHeight',
-                  $mouseOverText = {1972092414, 91102},
-                  $onClick = Player_Poi_On_Checkbox_Change
-                ]" />
-            <signal_cue_instantly cue="md.Simple_Menu_API.Make_Text"
-              param="table[
-                $col = 8,
-                $colSpan = 5,
-                $text = {1972092414, 90102},
-                $mouseOverText = {1972092414, 91102},
-              ]" />
-            <include_actions ref="Add_Empty_Row" />
+            <run_actions ref="md.Options_Helper.Add_Title_Row">
+              <param name="title" value="{1972092414, 90300}" />
+            </run_actions>
+            <set_value name="$sideOptions" exact="[
+              table[$text = {1972092414, 90311}, $value = 'above'],
+              table[$text = {1972092414, 90312}, $value = 'north'],
+              table[$text = {1972092414, 90313}, $value = 'east'],
+              table[$text = {1972092414, 90314}, $value = 'south'],
+              table[$text = {1972092414, 90315}, $value = 'west']
+            ]" />
+            <run_actions ref="md.Options_Helper.Add_Dropdown">
+              <param name="id" value="'placeSide'" />
+              <param name="options" value="$sideOptions" />
+              <param name="currentIndex" value="[['above', 'north', 'east', 'south', 'west'].indexof.{$cfg.$placeSide}, 1].max" />
+              <param name="col" value="1" />
+              <param name="textColSpan" value="6" />
+              <param name="text" value="{1972092414, 90310}" />
+              <param name="mouseOverText" value="{1972092414, 91310}" />
+              <param name="dropdownColSpan" value="6" />
+              <param name="handle" value="Handle_Dropdown_Changed" />
+            </run_actions>
+            <remove_value name="$sideOptions" />
+            <run_actions ref="md.Options_Helper.Add_Slider">
+              <param name="id" value="'placeDistance'" />
+              <param name="text" value="{1972092414, 90320}" />
+              <param name="mouseOverText" value="{1972092414, 91320}" />
+              <param name="min" value="0" />
+              <param name="max" value="20" />
+              <param name="step" value="1" />
+              <param name="suffix" value="' %s'.[{1001, 108}]" />
+              <param name="textColSpan" value="6" />
+              <param name="colSpan" value="6" />
+              <param name="data" value="$cfg" />
+              <param name="handle" value="Handle_Slider_Changed" />
+            </run_actions>
+            <run_actions ref="md.Options_Helper.Add_Slider">
+              <param name="id" value="'placeHeight'" />
+              <param name="text" value="{1972092414, 90330}" />
+              <param name="mouseOverText" value="{1972092414, 91330}" />
+              <param name="min" value="-50" />
+              <param name="max" value="50" />
+              <param name="step" value="1" />
+              <param name="suffix" value="' %s'.[{1001, 108}]" />
+              <param name="textColSpan" value="6" />
+              <param name="colSpan" value="6" />
+              <param name="data" value="$cfg" />
+              <param name="handle" value="Handle_Slider_Changed" />
+            </run_actions>
+
+            <run_actions ref="md.Options_Helper.Add_Title_Row">
+              <param name="title" value="{1972092414, 90100}" />
+            </run_actions>
+            <run_actions ref="md.Options_Helper.Add_Button">
+              <param name="id" value="'assignOnHidden'" />
+              <param name="col" value="1" />
+              <param name="textColSpan" value="1" />
+              <param name="buttonColSpan" value="4" />
+              <param name="buttonText" value="{1972092414, 90101}" />
+              <param name="mouseOverText" value="{1972092414, 91101}" />
+              <param name="handle" value="Handle_Button_Clicked" />
+            </run_actions>
+            <run_actions ref="md.Options_Helper.Add_Checkbox">
+              <param name="id" value="'assignHiddenAll'" />
+              <param name="col" value="7" />
+              <param name="textColSpan" value="5" />
+              <param name="text" value="{1972092414, 90102}" />
+              <param name="mouseOverText" value="{1972092414, 91102}" />
+              <param name="data" value="$cfg" />
+              <param name="handle" value="Handle_Checkbox_Changed" />
+            </run_actions>
 
             <find_object name="$erlkingVaultsCheck" godobjectentry="['erlking_blueprint_1', 'erlking_blueprint_2', 'erlking_blueprint_3', 'erlking_blueprint_4', 'erlking_blueprint_5']" space="player.galaxy" multiple="true" />
             <do_if value="@$erlkingVaultsCheck.count gt 0">
-              <run_actions ref="Add_Title_Row">
+              <run_actions ref="md.Options_Helper.Add_Title_Row">
                 <param name="title" value="{1972092414, 90200}" />
               </run_actions>
-
-              <signal_cue_instantly cue="md.Simple_Menu_API.Add_Row" />
-              <signal_cue_instantly
-                cue="md.Simple_Menu_API.Make_Button"
-                param="table[
-                    $id = 'player_poi_assign_erlking_datavaults',
-                    $col = 2,
-                    $colSpan = 4,
-                    $height = 'Helper.standardButtonHeight',
-                    $active = true,
-                    $text = table[
-                      $text   = {1972092414, 90101},
-                      $halign = 'center',
-                    ],
-                    $mouseOverText = {1972092414, 91200},
-                    $onClick = Player_Poi_On_Button_Click,
-                ]" />
-              <signal_cue_instantly cue="md.Simple_Menu_API.Make_CheckBox"
-                param="table[
-                    $id = 'player_poi_assign_erlking_all',
-                    $checked = @player.entity.$playerPoi.$assignErlkingAll,
-                    $col = 7,
-                    $width = 'Helper.standardButtonHeight',
-                    $height = 'Helper.standardButtonHeight',
-                    $mouseOverText = {1972092414, 91201},
-                    $onClick = Player_Poi_On_Checkbox_Change
-                  ]" />
-              <signal_cue_instantly cue="md.Simple_Menu_API.Make_Text"
-                param="table[
-                  $col = 8,
-                  $colSpan = 5,
-                  $text = {1972092414, 90102},
-                  $mouseOverText = {1972092414, 91201},
-                ]" />
-              <include_actions ref="Add_Empty_Row" />
+              <run_actions ref="md.Options_Helper.Add_Button">
+                <param name="id" value="'assignErlkingVaults'" />
+                <param name="col" value="1" />
+                <param name="textColSpan" value="1" />
+                <param name="buttonColSpan" value="4" />
+                <param name="buttonText" value="{1972092414, 90101}" />
+                <param name="mouseOverText" value="{1972092414, 91200}" />
+                <param name="handle" value="Handle_Button_Clicked" />
+              </run_actions>
+              <run_actions ref="md.Options_Helper.Add_Checkbox">
+                <param name="id" value="'assignErlkingAll'" />
+                <param name="col" value="7" />
+                <param name="textColSpan" value="5" />
+                <param name="text" value="{1972092414, 90102}" />
+                <param name="mouseOverText" value="{1972092414, 91201}" />
+                <param name="data" value="$cfg" />
+                <param name="handle" value="Handle_Checkbox_Changed" />
+              </run_actions>
             </do_if>
             <remove_value name="$erlkingVaultsCheck" />
 
-            <run_actions ref="Add_Title_Row">
+            <run_actions ref="md.Options_Helper.Add_Title_Row">
               <param name="title" value="{1972092414, 90900}" />
             </run_actions>
-
-            <signal_cue_instantly cue="md.Simple_Menu_API.Add_Row" />
-            <signal_cue_instantly cue="md.Simple_Menu_API.Make_CheckBox"
-              param="table[
-                  $id = 'player_poi_optimizeRename',
-                  $checked = @player.entity.$playerPoi.$optimizeRename,
-                  $col = 1,
-                  $width = 'Helper.standardButtonHeight',
-                  $height = 'Helper.standardButtonHeight',
-                  $mouseOverText = {1972092414, 91910},
-                  $onClick = Player_Poi_On_Checkbox_Change
-                ]" />
-            <signal_cue_instantly cue="md.Simple_Menu_API.Make_Text"
-              param="table[
-                $col = 2,
-                $colSpan = 11,
-                $text = {1972092414, 90910},
-                $mouseOverText = {1972092414, 91910},
-              ]" />
-            <include_actions ref="Add_Empty_Row" />
-            <signal_cue_instantly cue="md.Simple_Menu_API.Add_Row" />
-            <signal_cue_instantly cue="md.Simple_Menu_API.Make_Text"
-              param="table[
-                $col = 1,
-                $colSpan = 8,
-                $text = {1972092414, 90990},
-              ]" />
-            <signal_cue_instantly cue="md.Simple_Menu_API.Make_Dropdown"
-              param="table[
-                $col = 9,
-                $colSpan = 4,
-                $options = $debugLevelOptions,
-                $startOption = $debugLevelCurrentIndex,
-                $onDropDownConfirmed = Player_Poi_Handle_Debug_Level,
-                ]" />
+            <run_actions ref="md.Options_Helper.Add_Checkbox">
+              <param name="id" value="'optimizeRename'" />
+              <param name="col" value="1" />
+              <param name="textColSpan" value="11" />
+              <param name="text" value="{1972092414, 90910}" />
+              <param name="mouseOverText" value="{1972092414, 91910}" />
+              <param name="data" value="$cfg" />
+              <param name="handle" value="Handle_Checkbox_Changed" />
+            </run_actions>
+            <set_value name="$debugLevelOptions" exact="[
+              table[$text = {1972092414, 90991}, $value = 'none'],
+              table[$text = {1972092414, 90992}, $value = 'debug'],
+              table[$text = {1972092414, 90993}, $value = 'trace']
+            ]" />
+            <run_actions ref="md.Options_Helper.Add_Dropdown">
+              <param name="id" value="'debugLevel'" />
+              <param name="options" value="$debugLevelOptions" />
+              <param name="currentIndex" value="[['none', 'debug', 'trace'].indexof.{@$cfg.$debugLevel}, 1].max" />
+              <param name="col" value="1" />
+              <param name="textColSpan" value="6" />
+              <param name="text" value="{1972092414, 90990}" />
+              <param name="dropdownColSpan" value="6" />
+              <param name="handle" value="Handle_Dropdown_Changed" />
+            </run_actions>
             <remove_value name="$debugLevelOptions" />
-            <remove_value name="$debugLevelCurrentIndex" />
+            <remove_value name="$cfg" />
           </actions>
         </cue>
 
-
-        <library name="Add_Title_Row" purpose="run_actions">
-          <params>
-            <param name="title" />
-          </params>
-          <actions>
-            <signal_cue_instantly cue="md.Simple_Menu_API.Add_Row" param="table[$selectable = false]" />
-            <signal_cue_instantly cue="md.Simple_Menu_API.Make_Text"
-              param="table[
-                $col = 1,
-                $colSpan = 12,
-                $fontsize = 'Helper.titleFontSize',
-                $titleColor = 'Color.text_normal',
-                $halign = 'center',
-                $text = $title,
-              ]" />
-            <include_actions ref="Add_Empty_Row" />
-          </actions>
-        </library>
-
-        <library name="Add_Empty_Row" purpose="include_actions">
-          <actions>
-            <signal_cue_instantly cue="md.Simple_Menu_API.Add_Row" param="table[$selectable = false]" />
-            <signal_cue_instantly
-              cue="md.Simple_Menu_API.Make_Text"
-              param="table[
-                $col = 1,
-                $colSpan = 12,
-                $height = 'Helper.borderSize',
-                $fontsize = 'Helper.borderSize',
-                ]" />
-          </actions>
-        </library>
-
-        <cue name="Player_Poi_Handle_Debug_Level" instantiate="true" version="1">
+        <cue name="Handle_Checkbox_Changed" instantiate="true" version="1">
           <conditions>
             <event_cue_signalled />
           </conditions>
           <actions>
             <include_actions ref="md.Player_POI_Interface.Get_Variables" />
-            <debug_text text="'PlayerPoi Options: Debug Level changed to %s' .[event.param.$option.$value]" context="false" filter="scripts" chance="$debugChance" />
-            <set_value name="$commonData" exact="@player.entity.$playerPoi" />
-            <set_value name="player.entity.$playerPoi.$debugLevel" exact="event.param.$option.$value" />
-            <signal_objects object="player.entity" param="'PlayerPoi.DebugLevelChangedSignal'" />
+            <set_value name="$resultTable" exact="player.entity.$playerPoi" />
+            <include_actions ref="md.Options_Helper.Process_Checkbox_Changed" />
+            <remove_value name="$resultTable" />
+            <set_value name="player.entity.$playerPoi.{event.param.$echo.$valueId}" exact="if event.param.$checked then true else false" />
             <raise_lua_event name="'PlayerPoi.ConfigChanged'" />
-          </actions>
-        </cue>
-
-        <cue name="Player_Poi_On_Checkbox_Change" instantiate="true" version="2">
-          <conditions>
-            <event_cue_signalled />
-          </conditions>
-          <actions>
-            <include_actions ref="md.Player_POI_Interface.Get_Variables" />
-            <debug_text text="'PlayerPoi Options: CheckBox %s changed to %s' .[event.param.$id, event.param.$checked]" context="false" filter="scripts" chance="$debugChance" />
-            <do_if value="event.param.$id == 'player_poi_optimizeRename'">
-              <set_value name="player.entity.$playerPoi.$optimizeRename" exact="if event.param.$checked then true else false" />
-              <raise_lua_event name="'PlayerPoi.ConfigChanged'" />
-            </do_if>
-            <do_if value="event.param.$id == 'player_poi_assign_abandoned'">
-              <set_value name="player.entity.$playerPoi.$assignAbandoned" exact="if event.param.$checked then true else false" />
-              <debug_text text="'PlayerPoi Options: Signaling AssignAbandonedChangedSignal'" context="false" filter="scripts" chance="$debugChance" />
+            <debug_text text="'PlayerPoi Options: %s set to %s'.[event.param.$echo.$valueId, @event.param.$checked]" context="false" filter="scripts" chance="$debugChance" />
+            <do_if value="event.param.$echo.$valueId == '$assignAbandoned'">
               <signal_cue_instantly cue="md.Player_POI.On_Assign_Abandoned_Changed" />
             </do_if>
-            <do_if value="event.param.$id == 'player_poi_assign_abandoned_no_claim'">
-              <set_value name="player.entity.$playerPoi.$assignAbandonedNoClaim" exact="if event.param.$checked then true else false" />
-            </do_if>
-            <do_if value="event.param.$id == 'player_poi_assign_lockboxes'">
-              <set_value name="player.entity.$playerPoi.$assignLockboxes" exact="if event.param.$checked then true else false" />
-              <debug_text text="'PlayerPoi Options: Signaling AssignLockboxesChangedSignal'" context="false" filter="scripts" chance="$debugChance" />
+            <do_elseif value="event.param.$echo.$valueId == '$assignLockboxes'">
               <signal_cue_instantly cue="md.Player_POI.On_Assign_Lockboxes_Changed" />
-            </do_if>
-            <do_if value="event.param.$id == 'player_poi_assign_data_vaults'">
-              <set_value name="player.entity.$playerPoi.$assignDataVaults" exact="if event.param.$checked then true else false" />
-              <debug_text text="'PlayerPoi Options: Signaling AssignDataVaultsChangedSignal'" context="false" filter="scripts" chance="$debugChance" />
+            </do_elseif>
+            <do_elseif value="event.param.$echo.$valueId == '$assignDataVaults'">
               <signal_cue_instantly cue="md.Player_POI.On_Assign_DataVaults_Changed" />
-            </do_if>
-            <do_if value="event.param.$id == 'player_poi_assign_on_hidden_all'">
-              <set_value name="player.entity.$playerPoi.$assignHiddenAll" exact="if event.param.$checked then true else false" />
-            </do_if>
-            <do_if value="event.param.$id == 'player_poi_assign_erlking_all'">
-              <set_value name="player.entity.$playerPoi.$assignErlkingAll" exact="if event.param.$checked then true else false" />
-            </do_if>
-            <raise_lua_event name="'PlayerPoi.ConfigChanged'" />
+            </do_elseif>
           </actions>
         </cue>
 
-        <cue name="Player_Poi_On_Button_Click" instantiate="true" version="1">
+        <cue name="Handle_Dropdown_Changed" instantiate="true" version="1">
           <conditions>
             <event_cue_signalled />
           </conditions>
           <actions>
             <include_actions ref="md.Player_POI_Interface.Get_Variables" />
-            <debug_text text="'PlayerPoi Options: Button %s clicked' . [event.param.$id]" context="false" filter="scripts" chance="$debugChance" />
-            <do_if value="event.param.$id == 'player_poi_assign_on_hidden'">
+            <set_value name="$resultTable" exact="player.entity.$playerPoi" />
+            <include_actions ref="md.Options_Helper.Process_Dropdown_Changed" />
+            <remove_value name="$resultTable" />
+            <raise_lua_event name="'PlayerPoi.ConfigChanged'" />
+            <debug_text text="'PlayerPoi Options: %s set to %s'.[event.param.$echo.$valueId, @event.param.$option.$value]" context="false" filter="scripts" chance="$debugChance" />
+            <do_if value="event.param.$echo.$valueId == '$debugLevel'">
+              <signal_objects object="player.entity" param="'PlayerPoi.DebugLevelChangedSignal'" />
+            </do_if>
+          </actions>
+        </cue>
+
+        <cue name="Handle_Slider_Changed" instantiate="true" version="1">
+          <conditions>
+            <event_cue_signalled />
+          </conditions>
+          <actions>
+            <include_actions ref="md.Player_POI_Interface.Get_Variables" />
+            <set_value name="$resultTable" exact="player.entity.$playerPoi" />
+            <include_actions ref="md.Options_Helper.Process_Slider_Changed" />
+            <remove_value name="$resultTable" />
+            <raise_lua_event name="'PlayerPoi.ConfigChanged'" />
+            <debug_text text="'PlayerPoi Options: %s set to %s'.[event.param.$echo.$valueId, @event.param.$value]" context="false" filter="scripts" chance="$debugChance" />
+          </actions>
+        </cue>
+
+        <cue name="Handle_Button_Clicked" instantiate="true" version="1">
+          <conditions>
+            <event_cue_signalled />
+          </conditions>
+          <actions>
+            <include_actions ref="md.Player_POI_Interface.Get_Variables" />
+            <debug_text text="'PlayerPoi Options: Button %s clicked' . [event.param.$echo.$valueId]" context="false" filter="scripts" chance="$debugChance" />
+            <do_if value="event.param.$echo.$valueId == '$assignOnHidden'">
               <signal_cue_instantly cue="md.Player_POI.Assign_POI_On_Hidden_Ships" />
             </do_if>
-            <do_if value="event.param.$id == 'player_poi_assign_erlking_datavaults'">
+            <do_elseif value="event.param.$echo.$valueId == '$assignErlkingVaults'">
               <signal_cue_instantly cue="md.Player_POI.Assign_POI_On_Erlking_DataVaults" />
-            </do_if>
+            </do_elseif>
           </actions>
         </cue>
 
       </cues>
     </cue>
-
-
   </cues>
 </mdscript>

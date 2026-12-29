@@ -35,6 +35,9 @@
                 $assignDataVaults = false,
                 $assignHiddenAll = false,
                 $assignErlkingAll = false,
+                $placeSide = 'above',
+                $placeDistance = 2,
+                $placeHeight = 0,
                 $debugLevel = 'none',
                 $optimizeRename = true
                 ]" />
@@ -56,6 +59,19 @@
             </do_if>
             <do_if value="player.entity.$playerPoi.$assignErlkingAll? == false">
               <set_value name="player.entity.$playerPoi.$assignErlkingAll" exact="false" />
+            </do_if>
+            <do_if value="player.entity.$playerPoi.$placeSide? == false">
+              <set_value name="player.entity.$playerPoi.$placeSide" exact="'above'" />
+            </do_if>
+            <do_if value="player.entity.$playerPoi.$placeDistance? == false">
+              <set_value name="player.entity.$playerPoi.$placeDistance" exact="2" />
+            </do_if>
+            <do_if value="player.entity.$playerPoi.$placeHeight? == false">
+              <set_value name="player.entity.$playerPoi.$placeHeight" exact="0" />
+            </do_if>
+            <!-- object = its POI; apart from the options, because the UI reads those -->
+            <do_if value="@player.entity.$playerPoiAssigned == null">
+              <set_value name="player.entity.$playerPoiAssigned" exact="table[]" />
             </do_if>
             <set_value name="$debugChance" exact="if @player.entity.$playerPoi.$debugLevel == null or @player.entity.$playerPoi.$debugLevel == 'none' then 0 else 100" />
             <set_value name="$poiDistanceAdditive" exact="20m" />
@@ -120,7 +136,9 @@
             <do_if value="@$sector != null">
               <set_value name="$sector" exact="event.param.$object" />
               <set_value name="$offset" exact="event.param.$offset" />
-              <set_value name="$text" exact="{1972092414, 1011}.[$sector.knownname, ($offset.x/1000)i, ($offset.y/1000)i, ($offset.z/1000)i]" />
+              <set_value name="$y" exact="$offset.y + (player.entity.$playerPoi.$placeHeight)km" />
+              <set_value name="$text" exact="{1972092414, 1011}.[$sector.knownname, ($offset.x/1000)i, ($y/1000)i, ($offset.z/1000)i]" />
+              <remove_value name="$y" />
               <signal_cue_instantly
                 cue="md.Interact_Menu_API.Add_Action"
                 param="table[
@@ -182,14 +200,16 @@
                 chance="$debugChance" filter="scripts" />
             </do_if>
             <do_else>
+              <set_value name="$y" exact="$offset.y + (player.entity.$playerPoi.$placeHeight)km" />
               <create_object name="$poi" owner="faction.player" macro="macro.player_poi_01_macro" sector="$sector">
-                <position x="$offset.x" y="$offset.y" z="$offset.z" />
+                <position x="$offset.x" y="$y" z="$offset.z" />
               </create_object>
               <do_if value="$poi? and @$poi != null">
-                <set_value name="$name" exact="{1972092414, 111}.[$sector.knownname, ($offset.x/1000)i, ($offset.y/1000)i, ($offset.z/1000)i]" />
+                <set_value name="$name" exact="{1972092414, 111}.[$sector.knownname, ($offset.x/1000)i, ($y/1000)i, ($offset.z/1000)i]" />
                 <set_object_name object="$poi" name="$name" />
                 <remove_value name="$name" />
               </do_if>
+              <remove_value name="$y" />
             </do_else>
             <remove_value name="$sector" />
             <remove_value name="$offset" />

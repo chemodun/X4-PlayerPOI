@@ -20,6 +20,15 @@
       <t id="90101">Assign POI</t>
       <t id="90102">On all, not only on known</t>
       <t id="90200">{20101,121101} {1001,98}:</t>
+      <t id="90300">Position of a new POI:</t>
+      <t id="90310">POI assigned to an object</t>
+      <t id="90311">Above the object</t>
+      <t id="90312">North of the object</t>
+      <t id="90313">East of the object</t>
+      <t id="90314">South of the object</t>
+      <t id="90315">West of the object</t>
+      <t id="90320">Distance beside the object</t>
+      <t id="90330">Height of a POI created on the map</t>
       <t id="90900">Other</t>
       <t id="90910">Optimize rename window location</t>
       <t id="90990">Debug level:</t>
@@ -34,6 +43,9 @@
       <t id="91102">Really strange checkbox. Who knows what it does?</t>
       <t id="91200">Will assign a POI to any known but not yet unlocked special (Pirate DLC / Erlking) data vault, if present in this galaxy</t>
       <t id="91201">Should the POI be assigned even if the data vault is not yet known?</t>
+      <t id="91310">Where a new POI is placed when it is assigned to a station, gate, ship, lockbox or data vault. Above the object, the POI covers its icon on the map; beside it, both can be clicked</t>
+      <t id="91320">Measured from the edge of the object. Not used above the object</t>
+      <t id="91330">Places a POI created at a point of the map above (or, with a negative value, below) the plane of the sector</t>
       <t id="91910">Rename window will appear near the selected POI instead of the last mouse position in context menu</t>
     </page>
   </add>
