@@ -205,7 +205,7 @@ In addition, for the resolving issues, you can enable debug logging in the optio
 
 ## Changelog
 
-### [8.00.10] - 2026-12-??
+### [8.00.10] - 2026-12-30
 
 - **Added**
   - Option for the position of a POI assigned to an object: above it or beside it, with a selectable distance
