@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <content
-  id="3672692813"
+  id="ws_3672692813"
   name="Player POI"
   author="Chem O`Dun"
   version="80010"
@@ -8,7 +8,7 @@
   save="false"
   sync="false"
   enabled="true"
-  lastupdate="1784716316"
+  lastupdate="1798643586"
   description="Marks abandoned ships, lockboxes, data vaults, stations, and any point in space, either automatically or manually.">
   <text language="7"
     description="Marks abandoned ships, lockboxes, data vaults, stations, and any point in space, either automatically or manually."></text>

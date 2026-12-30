@@ -211,6 +211,7 @@ In addition, for the resolving issues, you can enable debug logging in the optio
   - Option for the position of a POI assigned to an object: above it or beside it, with a selectable distance
   - Option for the height of a POI created on the map
 - **Changed**
+  - **Important for the Nexus Mods version**: the id of the extension is now `ws_3672692813`, the same as on Steam. Remove the old version before installing this one, otherwise the extension can appear twice
   - A POI assigned to an object is placed to the east of it, no longer above it, so the object itself can be clicked on the map
   - `Options Helper`, `Print Extension List` and `Lua Log API` are required
   - The name of the POI is translated, and the translations use the game's own words for data vault, lockbox and claim
