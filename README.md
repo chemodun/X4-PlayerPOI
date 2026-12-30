@@ -154,7 +154,7 @@ There are three options group under the `Automatic POI assignment when:` section
 
 - `Found an abandoned ship` - when enabled, a `POI` will be automatically assigned to every abandoned ship that one of your pilots reports. Enabling the option also marks the ones reported before. A ship you find yourself while flying gets none.
 
-  This option has an additional sub-option `Only if no claim procedure is initiated`, which will only assign `POI`s to abandoned ships that are not currently being claimed by player. This means that if the player set a claim procedure on an abandoned ship as default action or selected this action by event menu, the `POI` will not be assigned to such ship. A claim ordered with `Claim` in the context menu of the ship is not recognized.
+  This option has an additional sub-option `Only if no claim procedure is initiated`, which will only assign `POI`s to abandoned ships that are not currently being claimed by player. This means that if the player set a claim procedure on an abandoned ship as default action or selected this action by event menu, the `POI` will not be assigned to such ship. If the claim fails, for example because the pod is lost, the ship gets its `POI` then. A claim ordered with `Claim` in the context menu of the ship is not recognized.
 
 - `Found a lockbox` - when enabled, a `POI` will be automatically assigned to any found lockbox. And similarly to previous, all already known lockboxes will be assigned with `POI`s on enabling this option. A newly found lockbox gets none when the response of the ship is to collect it or to wait for your orders.
 
