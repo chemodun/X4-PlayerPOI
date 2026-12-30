@@ -222,6 +222,7 @@ In addition, for the resolving issues, you can enable debug logging in the optio
 [/list]
 [*] [b]Changed[/b]
 [list]
+[*] [b]Important for the Nexus Mods version[/b]: the id of the extension is now [b]ws_3672692813[/b], the same as on Steam. Remove the old version before installing this one, otherwise the extension can appear twice
 [*] A POI assigned to an object is placed to the east of it, no longer above it, so the object itself can be clicked on the map
 [*] [b]Options Helper[/b], [b]Print Extension List[/b] and [b]Lua Log API[/b] are required
 [*] The name of the POI is translated, and the translations use the game's own words for data vault, lockbox and claim
