@@ -46,6 +46,10 @@ Marks abandoned ships, lockboxes, stations, and any point in space, either autom
 - **Steam Workshop**: [Player POI](https://steamcommunity.com/sharedfiles/filedetails/?id=3672692813)
 - **Nexus Mods**: [Player POI](https://www.nexusmods.com/x4foundations/mods/1990)
 
+### Update from a version before 8.00.10
+
+- Nexus Mods: the new version has to overwrite the files of the old one. Then check in the list of extensions that there are not two mods with the name **Player POI**. If there are, remove the one whose id is not `ws_3672692813` (the `id` is in the file `content.xml` in the folder of the mod).
+
 ## Save state
 
 **No** (removing the extension does not break saves).
@@ -211,7 +215,7 @@ In addition, for the resolving issues, you can enable debug logging in the optio
   - Option for the position of a POI assigned to an object: above it or beside it, with a selectable distance
   - Option for the height of a POI created on the map
 - **Changed**
-  - **Important for the Nexus Mods version**: the id of the extension is now `ws_3672692813`, the same as on Steam. Remove the old version before installing this one, otherwise the extension can appear twice
+  - **Nexus Mods**: let the new version overwrite the old files, then check that the mod is not listed twice. If it is, remove the one whose id is not `ws_3672692813`
   - A POI assigned to an object is placed to the east of it, no longer above it, so the object itself can be clicked on the map
   - `Options Helper`, `Print Extension List` and `Lua Log API` are required
   - The name of the POI is translated, and the translations use the game's own words for data vault, lockbox and claim
