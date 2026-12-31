@@ -56,6 +56,10 @@ Marks abandoned ships, lockboxes, stations, and any point in space, either autom
 [*] [b]Steam Workshop[/b]: [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3672692813]Player POI[/url]
 [*] [b]Nexus Mods[/b]: [url=https://www.nexusmods.com/x4foundations/mods/1990]Player POI[/url]
 [/list]
+[size=125][u]Update from a version before 8.00.10[/u][/size]
+[list]
+[*] Nexus Mods: the new version has to overwrite the files of the old one. Then check in the list of extensions that there are not two mods with the name [b]Player POI[/b]. If there are, remove the one whose id is not [b]ws_3672692813[/b] (the [b]id[/b] is in the file [b]content.xml[/b] in the folder of the mod).
+[/list]
 [size=130][u]Save state[/u][/size]
 
 [b]No[/b] (removing the extension does not break saves).
@@ -222,7 +226,7 @@ In addition, for the resolving issues, you can enable debug logging in the optio
 [/list]
 [*] [b]Changed[/b]
 [list]
-[*] [b]Important for the Nexus Mods version[/b]: the id of the extension is now [b]ws_3672692813[/b], the same as on Steam. Remove the old version before installing this one, otherwise the extension can appear twice
+[*] [b]Nexus Mods[/b]: let the new version overwrite the old files, then check that the mod is not listed twice. If it is, remove the one whose id is not [b]ws_3672692813[/b]
 [*] A POI assigned to an object is placed to the east of it, no longer above it, so the object itself can be clicked on the map
 [*] [b]Options Helper[/b], [b]Print Extension List[/b] and [b]Lua Log API[/b] are required
 [*] The name of the POI is translated, and the translations use the game's own words for data vault, lockbox and claim
